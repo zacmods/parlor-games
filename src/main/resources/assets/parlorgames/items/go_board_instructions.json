@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "parlorgames:item/go_board_instructions"
+  }
+}

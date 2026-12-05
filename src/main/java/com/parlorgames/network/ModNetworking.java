@@ -1,0 +1,40 @@
+package com.parlorgames.network;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+
+import com.parlorgames.block.GameBoardBlockEntity;
+import com.parlorgames.block.MiniSetBlockEntity;
+
+public final class ModNetworking {
+	/** Players must be this close (in blocks) to use a board's menu. */
+	private static final double MAX_DISTANCE = 8.0;
+
+	private ModNetworking() {
+	}
+
+	public static void initialize() {
+		PayloadTypeRegistry.serverboundPlay().register(BoardActionPayload.TYPE, BoardActionPayload.CODEC);
+
+		ServerPlayNetworking.registerGlobalReceiver(BoardActionPayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			if (player.distanceToSqr(Vec3.atCenterOf(payload.origin())) > MAX_DISTANCE * MAX_DISTANCE) return;
+			if (player.level().getBlockEntity(payload.origin()) instanceof GameBoardBlockEntity board && board.isOrigin()) {
+				board.handleAction(player, payload.action());
+			}
+		});
+
+		PayloadTypeRegistry.serverboundPlay().register(SoloStatePayload.TYPE, SoloStatePayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(SoloStatePayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			if (player.distanceToSqr(Vec3.atCenterOf(payload.pos())) > MAX_DISTANCE * MAX_DISTANCE) return;
+			if (payload.data().length() > MiniSetBlockEntity.MAX_DATA) return;
+			if (player.level().getBlockEntity(payload.pos()) instanceof MiniSetBlockEntity mini) {
+				mini.setData(payload.data());
+			}
+		});
+	}
+}

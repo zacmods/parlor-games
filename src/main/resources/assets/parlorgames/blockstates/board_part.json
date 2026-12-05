@@ -1,0 +1,1354 @@
+{
+  "variants": {
+    "facing=north,kind=0,part=1": {
+      "model": "parlorgames:block/chess_board_part1"
+    },
+    "facing=north,kind=0,part=2": {
+      "model": "parlorgames:block/chess_board_part2"
+    },
+    "facing=north,kind=0,part=3": {
+      "model": "parlorgames:block/chess_board_part3"
+    },
+    "facing=north,kind=0,part=4": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=5": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=6": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=7": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=8": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=9": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=10": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=11": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=12": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=13": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=14": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=0,part=15": {
+      "model": "parlorgames:block/chess_board_part0"
+    },
+    "facing=north,kind=1,part=1": {
+      "model": "parlorgames:block/go_board_9_part1"
+    },
+    "facing=north,kind=1,part=2": {
+      "model": "parlorgames:block/go_board_9_part2"
+    },
+    "facing=north,kind=1,part=3": {
+      "model": "parlorgames:block/go_board_9_part3"
+    },
+    "facing=north,kind=1,part=4": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=5": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=6": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=7": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=8": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=9": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=10": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=11": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=12": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=13": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=14": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=1,part=15": {
+      "model": "parlorgames:block/go_board_9_part0"
+    },
+    "facing=north,kind=2,part=1": {
+      "model": "parlorgames:block/go_board_13_part1"
+    },
+    "facing=north,kind=2,part=2": {
+      "model": "parlorgames:block/go_board_13_part2"
+    },
+    "facing=north,kind=2,part=3": {
+      "model": "parlorgames:block/go_board_13_part3"
+    },
+    "facing=north,kind=2,part=4": {
+      "model": "parlorgames:block/go_board_13_part4"
+    },
+    "facing=north,kind=2,part=5": {
+      "model": "parlorgames:block/go_board_13_part5"
+    },
+    "facing=north,kind=2,part=6": {
+      "model": "parlorgames:block/go_board_13_part6"
+    },
+    "facing=north,kind=2,part=7": {
+      "model": "parlorgames:block/go_board_13_part7"
+    },
+    "facing=north,kind=2,part=8": {
+      "model": "parlorgames:block/go_board_13_part8"
+    },
+    "facing=north,kind=2,part=9": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=10": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=11": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=12": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=13": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=14": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=2,part=15": {
+      "model": "parlorgames:block/go_board_13_part0"
+    },
+    "facing=north,kind=3,part=1": {
+      "model": "parlorgames:block/go_board_19_part1"
+    },
+    "facing=north,kind=3,part=2": {
+      "model": "parlorgames:block/go_board_19_part2"
+    },
+    "facing=north,kind=3,part=3": {
+      "model": "parlorgames:block/go_board_19_part3"
+    },
+    "facing=north,kind=3,part=4": {
+      "model": "parlorgames:block/go_board_19_part4"
+    },
+    "facing=north,kind=3,part=5": {
+      "model": "parlorgames:block/go_board_19_part5"
+    },
+    "facing=north,kind=3,part=6": {
+      "model": "parlorgames:block/go_board_19_part6"
+    },
+    "facing=north,kind=3,part=7": {
+      "model": "parlorgames:block/go_board_19_part7"
+    },
+    "facing=north,kind=3,part=8": {
+      "model": "parlorgames:block/go_board_19_part8"
+    },
+    "facing=north,kind=3,part=9": {
+      "model": "parlorgames:block/go_board_19_part9"
+    },
+    "facing=north,kind=3,part=10": {
+      "model": "parlorgames:block/go_board_19_part10"
+    },
+    "facing=north,kind=3,part=11": {
+      "model": "parlorgames:block/go_board_19_part11"
+    },
+    "facing=north,kind=3,part=12": {
+      "model": "parlorgames:block/go_board_19_part12"
+    },
+    "facing=north,kind=3,part=13": {
+      "model": "parlorgames:block/go_board_19_part13"
+    },
+    "facing=north,kind=3,part=14": {
+      "model": "parlorgames:block/go_board_19_part14"
+    },
+    "facing=north,kind=3,part=15": {
+      "model": "parlorgames:block/go_board_19_part15"
+    },
+    "facing=north,kind=4,part=1": {
+      "model": "parlorgames:block/mancala_board_part1"
+    },
+    "facing=north,kind=4,part=2": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=3": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=4": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=5": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=6": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=7": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=8": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=9": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=10": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=11": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=12": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=13": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=14": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=4,part=15": {
+      "model": "parlorgames:block/mancala_board_part0"
+    },
+    "facing=north,kind=5,part=1": {
+      "model": "parlorgames:block/connect_four_part1"
+    },
+    "facing=north,kind=5,part=2": {
+      "model": "parlorgames:block/connect_four_part2"
+    },
+    "facing=north,kind=5,part=3": {
+      "model": "parlorgames:block/connect_four_part3"
+    },
+    "facing=north,kind=5,part=4": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=5": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=6": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=7": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=8": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=9": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=10": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=11": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=12": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=13": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=14": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=north,kind=5,part=15": {
+      "model": "parlorgames:block/connect_four_part0"
+    },
+    "facing=east,kind=0,part=1": {
+      "model": "parlorgames:block/chess_board_part1",
+      "y": 90
+    },
+    "facing=east,kind=0,part=2": {
+      "model": "parlorgames:block/chess_board_part2",
+      "y": 90
+    },
+    "facing=east,kind=0,part=3": {
+      "model": "parlorgames:block/chess_board_part3",
+      "y": 90
+    },
+    "facing=east,kind=0,part=4": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=5": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=6": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=7": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=8": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=9": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=10": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=11": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=12": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=13": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=14": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=0,part=15": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=1": {
+      "model": "parlorgames:block/go_board_9_part1",
+      "y": 90
+    },
+    "facing=east,kind=1,part=2": {
+      "model": "parlorgames:block/go_board_9_part2",
+      "y": 90
+    },
+    "facing=east,kind=1,part=3": {
+      "model": "parlorgames:block/go_board_9_part3",
+      "y": 90
+    },
+    "facing=east,kind=1,part=4": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=5": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=6": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=7": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=8": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=9": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=10": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=11": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=12": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=13": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=14": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=1,part=15": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=1": {
+      "model": "parlorgames:block/go_board_13_part1",
+      "y": 90
+    },
+    "facing=east,kind=2,part=2": {
+      "model": "parlorgames:block/go_board_13_part2",
+      "y": 90
+    },
+    "facing=east,kind=2,part=3": {
+      "model": "parlorgames:block/go_board_13_part3",
+      "y": 90
+    },
+    "facing=east,kind=2,part=4": {
+      "model": "parlorgames:block/go_board_13_part4",
+      "y": 90
+    },
+    "facing=east,kind=2,part=5": {
+      "model": "parlorgames:block/go_board_13_part5",
+      "y": 90
+    },
+    "facing=east,kind=2,part=6": {
+      "model": "parlorgames:block/go_board_13_part6",
+      "y": 90
+    },
+    "facing=east,kind=2,part=7": {
+      "model": "parlorgames:block/go_board_13_part7",
+      "y": 90
+    },
+    "facing=east,kind=2,part=8": {
+      "model": "parlorgames:block/go_board_13_part8",
+      "y": 90
+    },
+    "facing=east,kind=2,part=9": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=10": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=11": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=12": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=13": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=14": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=2,part=15": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 90
+    },
+    "facing=east,kind=3,part=1": {
+      "model": "parlorgames:block/go_board_19_part1",
+      "y": 90
+    },
+    "facing=east,kind=3,part=2": {
+      "model": "parlorgames:block/go_board_19_part2",
+      "y": 90
+    },
+    "facing=east,kind=3,part=3": {
+      "model": "parlorgames:block/go_board_19_part3",
+      "y": 90
+    },
+    "facing=east,kind=3,part=4": {
+      "model": "parlorgames:block/go_board_19_part4",
+      "y": 90
+    },
+    "facing=east,kind=3,part=5": {
+      "model": "parlorgames:block/go_board_19_part5",
+      "y": 90
+    },
+    "facing=east,kind=3,part=6": {
+      "model": "parlorgames:block/go_board_19_part6",
+      "y": 90
+    },
+    "facing=east,kind=3,part=7": {
+      "model": "parlorgames:block/go_board_19_part7",
+      "y": 90
+    },
+    "facing=east,kind=3,part=8": {
+      "model": "parlorgames:block/go_board_19_part8",
+      "y": 90
+    },
+    "facing=east,kind=3,part=9": {
+      "model": "parlorgames:block/go_board_19_part9",
+      "y": 90
+    },
+    "facing=east,kind=3,part=10": {
+      "model": "parlorgames:block/go_board_19_part10",
+      "y": 90
+    },
+    "facing=east,kind=3,part=11": {
+      "model": "parlorgames:block/go_board_19_part11",
+      "y": 90
+    },
+    "facing=east,kind=3,part=12": {
+      "model": "parlorgames:block/go_board_19_part12",
+      "y": 90
+    },
+    "facing=east,kind=3,part=13": {
+      "model": "parlorgames:block/go_board_19_part13",
+      "y": 90
+    },
+    "facing=east,kind=3,part=14": {
+      "model": "parlorgames:block/go_board_19_part14",
+      "y": 90
+    },
+    "facing=east,kind=3,part=15": {
+      "model": "parlorgames:block/go_board_19_part15",
+      "y": 90
+    },
+    "facing=east,kind=4,part=1": {
+      "model": "parlorgames:block/mancala_board_part1",
+      "y": 90
+    },
+    "facing=east,kind=4,part=2": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=3": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=4": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=5": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=6": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=7": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=8": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=9": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=10": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=11": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=12": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=13": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=14": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=4,part=15": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=1": {
+      "model": "parlorgames:block/connect_four_part1",
+      "y": 90
+    },
+    "facing=east,kind=5,part=2": {
+      "model": "parlorgames:block/connect_four_part2",
+      "y": 90
+    },
+    "facing=east,kind=5,part=3": {
+      "model": "parlorgames:block/connect_four_part3",
+      "y": 90
+    },
+    "facing=east,kind=5,part=4": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=5": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=6": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=7": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=8": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=9": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=10": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=11": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=12": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=13": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=14": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=east,kind=5,part=15": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 90
+    },
+    "facing=south,kind=0,part=1": {
+      "model": "parlorgames:block/chess_board_part1",
+      "y": 180
+    },
+    "facing=south,kind=0,part=2": {
+      "model": "parlorgames:block/chess_board_part2",
+      "y": 180
+    },
+    "facing=south,kind=0,part=3": {
+      "model": "parlorgames:block/chess_board_part3",
+      "y": 180
+    },
+    "facing=south,kind=0,part=4": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=5": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=6": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=7": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=8": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=9": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=10": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=11": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=12": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=13": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=14": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=0,part=15": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=1": {
+      "model": "parlorgames:block/go_board_9_part1",
+      "y": 180
+    },
+    "facing=south,kind=1,part=2": {
+      "model": "parlorgames:block/go_board_9_part2",
+      "y": 180
+    },
+    "facing=south,kind=1,part=3": {
+      "model": "parlorgames:block/go_board_9_part3",
+      "y": 180
+    },
+    "facing=south,kind=1,part=4": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=5": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=6": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=7": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=8": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=9": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=10": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=11": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=12": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=13": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=14": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=1,part=15": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=1": {
+      "model": "parlorgames:block/go_board_13_part1",
+      "y": 180
+    },
+    "facing=south,kind=2,part=2": {
+      "model": "parlorgames:block/go_board_13_part2",
+      "y": 180
+    },
+    "facing=south,kind=2,part=3": {
+      "model": "parlorgames:block/go_board_13_part3",
+      "y": 180
+    },
+    "facing=south,kind=2,part=4": {
+      "model": "parlorgames:block/go_board_13_part4",
+      "y": 180
+    },
+    "facing=south,kind=2,part=5": {
+      "model": "parlorgames:block/go_board_13_part5",
+      "y": 180
+    },
+    "facing=south,kind=2,part=6": {
+      "model": "parlorgames:block/go_board_13_part6",
+      "y": 180
+    },
+    "facing=south,kind=2,part=7": {
+      "model": "parlorgames:block/go_board_13_part7",
+      "y": 180
+    },
+    "facing=south,kind=2,part=8": {
+      "model": "parlorgames:block/go_board_13_part8",
+      "y": 180
+    },
+    "facing=south,kind=2,part=9": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=10": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=11": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=12": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=13": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=14": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=2,part=15": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 180
+    },
+    "facing=south,kind=3,part=1": {
+      "model": "parlorgames:block/go_board_19_part1",
+      "y": 180
+    },
+    "facing=south,kind=3,part=2": {
+      "model": "parlorgames:block/go_board_19_part2",
+      "y": 180
+    },
+    "facing=south,kind=3,part=3": {
+      "model": "parlorgames:block/go_board_19_part3",
+      "y": 180
+    },
+    "facing=south,kind=3,part=4": {
+      "model": "parlorgames:block/go_board_19_part4",
+      "y": 180
+    },
+    "facing=south,kind=3,part=5": {
+      "model": "parlorgames:block/go_board_19_part5",
+      "y": 180
+    },
+    "facing=south,kind=3,part=6": {
+      "model": "parlorgames:block/go_board_19_part6",
+      "y": 180
+    },
+    "facing=south,kind=3,part=7": {
+      "model": "parlorgames:block/go_board_19_part7",
+      "y": 180
+    },
+    "facing=south,kind=3,part=8": {
+      "model": "parlorgames:block/go_board_19_part8",
+      "y": 180
+    },
+    "facing=south,kind=3,part=9": {
+      "model": "parlorgames:block/go_board_19_part9",
+      "y": 180
+    },
+    "facing=south,kind=3,part=10": {
+      "model": "parlorgames:block/go_board_19_part10",
+      "y": 180
+    },
+    "facing=south,kind=3,part=11": {
+      "model": "parlorgames:block/go_board_19_part11",
+      "y": 180
+    },
+    "facing=south,kind=3,part=12": {
+      "model": "parlorgames:block/go_board_19_part12",
+      "y": 180
+    },
+    "facing=south,kind=3,part=13": {
+      "model": "parlorgames:block/go_board_19_part13",
+      "y": 180
+    },
+    "facing=south,kind=3,part=14": {
+      "model": "parlorgames:block/go_board_19_part14",
+      "y": 180
+    },
+    "facing=south,kind=3,part=15": {
+      "model": "parlorgames:block/go_board_19_part15",
+      "y": 180
+    },
+    "facing=south,kind=4,part=1": {
+      "model": "parlorgames:block/mancala_board_part1",
+      "y": 180
+    },
+    "facing=south,kind=4,part=2": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=3": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=4": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=5": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=6": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=7": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=8": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=9": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=10": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=11": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=12": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=13": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=14": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=4,part=15": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=1": {
+      "model": "parlorgames:block/connect_four_part1",
+      "y": 180
+    },
+    "facing=south,kind=5,part=2": {
+      "model": "parlorgames:block/connect_four_part2",
+      "y": 180
+    },
+    "facing=south,kind=5,part=3": {
+      "model": "parlorgames:block/connect_four_part3",
+      "y": 180
+    },
+    "facing=south,kind=5,part=4": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=5": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=6": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=7": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=8": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=9": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=10": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=11": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=12": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=13": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=14": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=south,kind=5,part=15": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 180
+    },
+    "facing=west,kind=0,part=1": {
+      "model": "parlorgames:block/chess_board_part1",
+      "y": 270
+    },
+    "facing=west,kind=0,part=2": {
+      "model": "parlorgames:block/chess_board_part2",
+      "y": 270
+    },
+    "facing=west,kind=0,part=3": {
+      "model": "parlorgames:block/chess_board_part3",
+      "y": 270
+    },
+    "facing=west,kind=0,part=4": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=5": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=6": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=7": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=8": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=9": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=10": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=11": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=12": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=13": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=14": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=0,part=15": {
+      "model": "parlorgames:block/chess_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=1": {
+      "model": "parlorgames:block/go_board_9_part1",
+      "y": 270
+    },
+    "facing=west,kind=1,part=2": {
+      "model": "parlorgames:block/go_board_9_part2",
+      "y": 270
+    },
+    "facing=west,kind=1,part=3": {
+      "model": "parlorgames:block/go_board_9_part3",
+      "y": 270
+    },
+    "facing=west,kind=1,part=4": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=5": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=6": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=7": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=8": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=9": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=10": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=11": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=12": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=13": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=14": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=1,part=15": {
+      "model": "parlorgames:block/go_board_9_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=1": {
+      "model": "parlorgames:block/go_board_13_part1",
+      "y": 270
+    },
+    "facing=west,kind=2,part=2": {
+      "model": "parlorgames:block/go_board_13_part2",
+      "y": 270
+    },
+    "facing=west,kind=2,part=3": {
+      "model": "parlorgames:block/go_board_13_part3",
+      "y": 270
+    },
+    "facing=west,kind=2,part=4": {
+      "model": "parlorgames:block/go_board_13_part4",
+      "y": 270
+    },
+    "facing=west,kind=2,part=5": {
+      "model": "parlorgames:block/go_board_13_part5",
+      "y": 270
+    },
+    "facing=west,kind=2,part=6": {
+      "model": "parlorgames:block/go_board_13_part6",
+      "y": 270
+    },
+    "facing=west,kind=2,part=7": {
+      "model": "parlorgames:block/go_board_13_part7",
+      "y": 270
+    },
+    "facing=west,kind=2,part=8": {
+      "model": "parlorgames:block/go_board_13_part8",
+      "y": 270
+    },
+    "facing=west,kind=2,part=9": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=10": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=11": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=12": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=13": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=14": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=2,part=15": {
+      "model": "parlorgames:block/go_board_13_part0",
+      "y": 270
+    },
+    "facing=west,kind=3,part=1": {
+      "model": "parlorgames:block/go_board_19_part1",
+      "y": 270
+    },
+    "facing=west,kind=3,part=2": {
+      "model": "parlorgames:block/go_board_19_part2",
+      "y": 270
+    },
+    "facing=west,kind=3,part=3": {
+      "model": "parlorgames:block/go_board_19_part3",
+      "y": 270
+    },
+    "facing=west,kind=3,part=4": {
+      "model": "parlorgames:block/go_board_19_part4",
+      "y": 270
+    },
+    "facing=west,kind=3,part=5": {
+      "model": "parlorgames:block/go_board_19_part5",
+      "y": 270
+    },
+    "facing=west,kind=3,part=6": {
+      "model": "parlorgames:block/go_board_19_part6",
+      "y": 270
+    },
+    "facing=west,kind=3,part=7": {
+      "model": "parlorgames:block/go_board_19_part7",
+      "y": 270
+    },
+    "facing=west,kind=3,part=8": {
+      "model": "parlorgames:block/go_board_19_part8",
+      "y": 270
+    },
+    "facing=west,kind=3,part=9": {
+      "model": "parlorgames:block/go_board_19_part9",
+      "y": 270
+    },
+    "facing=west,kind=3,part=10": {
+      "model": "parlorgames:block/go_board_19_part10",
+      "y": 270
+    },
+    "facing=west,kind=3,part=11": {
+      "model": "parlorgames:block/go_board_19_part11",
+      "y": 270
+    },
+    "facing=west,kind=3,part=12": {
+      "model": "parlorgames:block/go_board_19_part12",
+      "y": 270
+    },
+    "facing=west,kind=3,part=13": {
+      "model": "parlorgames:block/go_board_19_part13",
+      "y": 270
+    },
+    "facing=west,kind=3,part=14": {
+      "model": "parlorgames:block/go_board_19_part14",
+      "y": 270
+    },
+    "facing=west,kind=3,part=15": {
+      "model": "parlorgames:block/go_board_19_part15",
+      "y": 270
+    },
+    "facing=west,kind=4,part=1": {
+      "model": "parlorgames:block/mancala_board_part1",
+      "y": 270
+    },
+    "facing=west,kind=4,part=2": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=3": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=4": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=5": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=6": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=7": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=8": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=9": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=10": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=11": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=12": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=13": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=14": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=4,part=15": {
+      "model": "parlorgames:block/mancala_board_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=1": {
+      "model": "parlorgames:block/connect_four_part1",
+      "y": 270
+    },
+    "facing=west,kind=5,part=2": {
+      "model": "parlorgames:block/connect_four_part2",
+      "y": 270
+    },
+    "facing=west,kind=5,part=3": {
+      "model": "parlorgames:block/connect_four_part3",
+      "y": 270
+    },
+    "facing=west,kind=5,part=4": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=5": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=6": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=7": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=8": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=9": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=10": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=11": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=12": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=13": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=14": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    },
+    "facing=west,kind=5,part=15": {
+      "model": "parlorgames:block/connect_four_part0",
+      "y": 270
+    }
+  }
+}
