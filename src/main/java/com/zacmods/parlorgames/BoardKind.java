@@ -3,7 +3,7 @@ package com.zacmods.parlorgames;
 /**
  * The physical boards. A board is {@code blocksX} blocks wide (to the placer's right),
  * {@code blocksZ} deep (forward) and {@code blocksY} tall, divided into {@code cols} x {@code rows}
- * cells. Flat boards have their cells on top; a vertical board (Connect Four) stands up, with
+ * cells. Flat boards have their cells on top; a vertical board (Four in a Row) stands up, with
  * rows counting upward.
  */
 public enum BoardKind {

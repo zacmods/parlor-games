@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import com.zacmods.parlorgames.connectfour.ConnectFourGame;
 import com.zacmods.parlorgames.connectfour.DiscColors;
 
-/** Connect Four on the standing frame. A click picks a column (the cell index is the column). */
+/** Four in a Row on the standing frame. A click picks a column (the cell index is the column). */
 public final class ConnectFourSession implements BoardSession {
 	private ConnectFourGame game = new ConnectFourGame();
 	/** Dye names of the first and second side's discs (from the recipe). */

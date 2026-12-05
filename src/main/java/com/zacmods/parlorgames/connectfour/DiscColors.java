@@ -1,7 +1,7 @@
 package com.zacmods.parlorgames.connectfour;
 
 /**
- * Connect Four disc colours, chosen by the two dyes in the recipe. The first dye (the top dye slot)
+ * Four in a Row disc colours, chosen by the two dyes in the recipe. The first dye (the top dye slot)
  * is the side that moves first. Stored as "first,second" (e.g. "blue,orange"); empty means red and yellow.
  */
 public final class DiscColors {

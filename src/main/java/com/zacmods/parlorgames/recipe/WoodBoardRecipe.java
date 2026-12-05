@@ -31,7 +31,7 @@ import com.zacmods.parlorgames.wood.Woods;
  * W / B = wood (planks for the big boards, slabs for the mini sets), Q = block of quartz,
  * D = polished deepslate, P = paper, R = redstone dust, E = seeds (wheat, beetroot, pumpkin or melon;
  * the kind is remembered and sets the look of the Mancala pieces), r / y = two different dyes (the
- * Connect Four disc colours; r is the side that moves first),
+ * Four in a Row disc colours; r is the side that moves first),
  * space = empty.
  * Two-wood games need all W slots to be one wood and all B slots another, different wood.
  * One-wood games need every W slot to be the same wood.

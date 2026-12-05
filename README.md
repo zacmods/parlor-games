@@ -1,6 +1,6 @@
 # Parlor Games
 
-A Fabric mod for Minecraft Java 26.3 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Connect Four. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
+A Fabric mod for Minecraft Java 26.3 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
 
 ## Boards
 
@@ -11,16 +11,16 @@ A Fabric mod for Minecraft Java 26.3 that adds seven playable parlor games: ches
 | Go Board (13×13) | 3×3 blocks | Go or Five in a Row |
 | Go Board (19×19) | 4×4 blocks | Go or Five in a Row |
 | Mancala Board | 2×1 blocks | Mancala |
-| Connect Four | 2 wide × 2 tall, standing | Connect Four |
+| Four in a Row | 2 wide × 2 tall, standing | Four in a Row |
 | Mini Chess Set | 1 block | Chess vs computer |
 | Mini Checkers Set | 1 block | Checkers vs computer |
 | Mini Go Set | 1 block | Go vs computer (9×9, 13×13 or 19×19) |
 | Mini Reversi Set | 1 block | Reversi vs computer |
 | Mini Five in a Row Set | 1 block | Five in a Row vs computer (9×9, 13×13 or 19×19) |
 | Mini Mancala Set | 1 block (a narrow board) | Mancala vs computer |
-| Mini Connect Four | 1 block (a small upright frame) | Connect Four vs computer |
+| Mini Four in a Row | 1 block (a small upright frame) | Four in a Row vs computer |
 
-Place a board like a bed. The person placing it sits on the near side: White in chess, White in checkers, the near edge in Go, and the near player (who moves first) in Mancala. The Connect Four frame stands upright and can be played from either side.
+Place a board like a bed. The person placing it sits on the near side: White in chess, White in checkers, the near edge in Go, and the near player (who moves first) in Mancala. The Four in a Row frame stands upright and can be played from either side.
 
 ## How to play
 
@@ -51,7 +51,7 @@ Pick **New Five in a Row Game** on any Go board. Black plays first; place stones
 ### Mancala (Kalah)
 Each player has six pits on their long side and a store on their right; every pit starts with 4 seeds. Right-click one of your pits to sow its seeds counter-clockwise, one per pit, into your own store but not your opponent's. Last seed in your store: go again. Last seed in an empty pit of yours: capture it and the seeds opposite. When one side's pits are empty, the other side banks the rest, and the bigger store wins. Look at a pit to see its seed count above the hotbar. The seeds used to craft the board set the look of the pieces: wheat makes mixed glass beads, beetroot deep red beads, pumpkin pale cream seeds and melon dark stones. The tooltip shows which.
 
-### Connect Four
+### Four in a Row
 The disc colors come from the two dyes used to craft the frame (red and yellow in the classic set, but any two different dyes work); the top dye's color goes first. Right-click a column to drop a disc; it falls to the lowest free space. A see-through disc above the frame shows whose turn it is. Four in a row in any direction wins. A full frame is a draw.
 
 On the 19×19 board you may need to walk around the board to reach the far side, since normal reach is about 4½ blocks.
@@ -76,7 +76,7 @@ A fresh mini set shows the starting position (an empty grid for Go). Right-click
 - **Go:** **Pass** when you're done. Once both sides pass, the computer guesses which groups are dead; click groups to fix it, then **Accept Score** or **Resume Play**. **Board** switches between 9×9, 13×13 and 19×19, and each size keeps its own game. Five in a Row has the same **Board** button.
 - **Saving:** each mini set stores its own game in the world and shows the position on the block, so everyone nearby can see how your game stands. Breaking the set clears its game. Games started from a full-size board's menu are kept in `config/parlorgames-solo.properties` instead.
 
-The chess and checkers computers search ahead with alpha-beta. Grandmaster is the strongest setting, not literally grandmaster strength: a club chess player will still beat it. The Reversi, Mancala and Connect Four computers also use alpha-beta search; at Grandmaster they look many moves ahead and play strongly. The Five in a Row computer scores every line of five on the board and, at Hard and above, checks your best replies. The Go computer is a heuristic player that also runs quick random-game simulations on 9×9 and 13×13 at Hard and Grandmaster. It's fine for casual games, but an experienced Go player will beat it easily.
+The chess and checkers computers search ahead with alpha-beta. Grandmaster is the strongest setting, not literally grandmaster strength: a club chess player will still beat it. The Reversi, Mancala and Four in a Row computers also use alpha-beta search; at Grandmaster they look many moves ahead and play strongly. The Five in a Row computer scores every line of five on the board and, at Hard and above, checks your best replies. The Go computer is a heuristic player that also runs quick random-game simulations on 9×9 and 13×13 at Hard and Grandmaster. It's fine for casual games, but an experienced Go player will beat it easily.
 
 ## Parlor Games Guide
 
@@ -89,10 +89,10 @@ Right-click the guide to read it. It covers each game and shows each one's recip
 Every game can be made from **any wood**, including oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, bamboo, crimson, warped and modded woods. The board is drawn with the real planks textures of the woods you used. The item's tooltip shows them, for example "Woods: Cherry & Spruce", and the board keeps them when you break and re-place it.
 
 - **Two-wood games** (chess, checkers, Mini Reversi): every W slot must be one wood and every B slot a different wood. The lighter wood becomes the light squares.
-- **One-wood games** (Go, Five in a Row, Mancala, Connect Four): all the wood slots must be the same wood. The grid lines switch between dark and light to stay visible on the wood.
+- **One-wood games** (Go, Five in a Row, Mancala, Four in a Row): all the wood slots must be the same wood. The grid lines switch between dark and light to stay visible on the wood.
 - **Contrast:** if the two woods are too alike (for example oak and birch, or dark oak and mangrove), the dark squares are darkened and the light squares lightened until they're easy to tell apart.
 
-Key: **Q** = Block of Quartz, **D** = Polished Deepslate, **P** = Paper, **R** = Redstone Dust, **S** = Seeds (wheat, beetroot, pumpkin or melon), **r** / **y** = any two different dyes (they set the Connect Four disc colors; **r** moves first), **W** / **B** = wood (planks for the big boards, slabs for the mini sets), **·** = empty. Every recipe also works flipped left to right.
+Key: **Q** = Block of Quartz, **D** = Polished Deepslate, **P** = Paper, **R** = Redstone Dust, **S** = Seeds (wheat, beetroot, pumpkin or melon), **r** / **y** = any two different dyes (they set the Four in a Row disc colors; **r** moves first), **W** / **B** = wood (planks for the big boards, slabs for the mini sets), **·** = empty. Every recipe also works flipped left to right.
 
 | Item | Row 1 | Row 2 | Row 3 |
 | --- | --- | --- | --- |
@@ -101,14 +101,14 @@ Key: **Q** = Block of Quartz, **D** = Polished Deepslate, **P** = Paper, **R** =
 | Go Board (13×13) | Q D P | W W · | W W · |
 | Go Board (19×19) | Q D P | W W W | W W W |
 | Mancala Board | W W W | Q D P | · S · |
-| Connect Four | W r W | W y W | Q D P |
+| Four in a Row | W r W | W y W | Q D P |
 | Mini Chess Set | W B Q | B W D | R P · |
 | Mini Checkers Set | Q D R | P W B | · B W |
 | Mini Go Set | Q D R | W W P | W W · |
 | Mini Reversi Set | R W B | P B W | Q D · |
 | Mini Five in a Row Set | Q W D | W W W | R P · |
 | Mini Mancala Set | W W W | Q D P | R S · |
-| Mini Connect Four | W r W | Q y D | R · P |
+| Mini Four in a Row | W r W | Q y D | R · P |
 
 These are custom recipes because they have to read the woods. Minecraft's recipe book can't show custom recipes, so they won't appear there. The Parlor Games Guide shows them instead.
 
@@ -121,11 +121,11 @@ Crafting any game also gives you its instructions booklet as a separate item. Ri
 | Chess, Checkers & Reversi Instructions | Chess & Checkers Board |
 | Go & Five in a Row Instructions | Go Board (any size) |
 | Mancala Instructions | Mancala Board |
-| Connect Four Instructions | Connect Four |
+| Four in a Row Instructions | Four in a Row |
 | Mini Reversi Set Instructions | Mini Reversi Set |
 | Mini Five in a Row Set Instructions | Mini Five in a Row Set |
 | Mini Mancala Set Instructions | Mini Mancala Set |
-| Mini Connect Four Instructions | Mini Connect Four |
+| Mini Four in a Row Instructions | Mini Four in a Row |
 | Mini Chess Set Instructions | Mini Chess Set |
 | Mini Checkers Set Instructions | Mini Checkers Set |
 | Mini Go Set Instructions | Mini Go Set |
