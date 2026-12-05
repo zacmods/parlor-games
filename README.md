@@ -143,13 +143,17 @@ Install the mod on both the client and the server.
 
 ## Building the .jar
 
-**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-1.0.0.jar`, not the `-sources` jar.
+**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-1.0.0+26.3.jar`, not the `-sources` jar.
 
 **On your computer:** install a Java 25 JDK, then run `gradlew build` on Windows or `./gradlew build` on macOS and Linux. The jar is in `build/libs/`. `./gradlew runClient` starts a test copy of Minecraft with the mod.
 
-## Publishing on Modrinth
+## Download
 
-Create a **Mod** project and choose the **Fabric** loader and game version **26.3**. Add **Fabric API** as a required dependency, set the environment to client and server, and upload the jar. The license is MIT. `src/main/resources/assets/parlorgames/icon.png` can be the project icon.
+Parlor Games is published on CurseForge by **ZacMods**. It needs [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+
+## License
+
+MIT. See `LICENSE`.
 
 ## Code layout
 
