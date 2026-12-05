@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "parlorgames:block/mini_gomoku_set"
+    },
+    "facing=east": {
+      "model": "parlorgames:block/mini_gomoku_set",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "parlorgames:block/mini_gomoku_set",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "parlorgames:block/mini_gomoku_set",
+      "y": 270
+    }
+  }
+}

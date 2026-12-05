@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "parlorgames",
+	"version": "${version}",
+	"name": "Parlor Games",
+	"description": "Seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Connect Four. Full-size boards for two players in the world, a computer opponent at five levels, and one-block sets that open a 2D board.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"icon": "assets/parlorgames/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.parlorgames.ParlorGames"
+		],
+		"client": [
+			"com.parlorgames.client.ParlorGamesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
