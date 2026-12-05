@@ -12,10 +12,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.parlorgames.ParlorGames"
+			"com.zacmods.parlorgames.ParlorGames"
 		],
 		"client": [
-			"com.parlorgames.client.ParlorGamesClient"
+			"com.zacmods.parlorgames.client.ParlorGamesClient"
 		]
 	},
 	"depends": {
