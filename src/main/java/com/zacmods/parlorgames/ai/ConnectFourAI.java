@@ -5,7 +5,7 @@ import java.util.Random;
 import com.zacmods.parlorgames.connectfour.ConnectFourGame;
 
 /**
- * Connect Four computer: negamax with alpha-beta, centre-first move ordering and a score for
+ * Four in a Row computer: negamax with alpha-beta, centre-first move ordering and a score for
  * every window of four cells. Levels: 0 Novice ... 4 Grandmaster.
  */
 public final class ConnectFourAI {

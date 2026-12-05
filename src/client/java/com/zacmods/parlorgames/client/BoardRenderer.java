@@ -119,7 +119,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		s.rightZ = geo.right.getStepZ();
 		s.forwardX = geo.forward.getStepX();
 		s.forwardZ = geo.forward.getStepZ();
-		// Square boards draw cells; Mancala and Connect Four draw free-form boxes instead.
+		// Square boards draw cells; Mancala and Four in a Row draw free-form boxes instead.
 		s.clear(square ? geo.cols : 0);
 		s.surfacePx = kind.surfacePx;
 		s.pieceScale = 1f;
@@ -311,7 +311,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	}
 
 	static final int C4_HOLE = 0xFF1A120A;
-	/** Falling animation per Connect Four frame: the last move seen and when it appeared. */
+	/** Falling animation per Four in a Row frame: the last move seen and when it appeared. */
 	private static final java.util.Map<BlockPos, long[]> C4_DROPS = new java.util.HashMap<>();
 
 	private static void extractConnectFour(BoardRenderState s, BoardGeometry geo, ConnectFourSession session, int hover, int[] discColors) {

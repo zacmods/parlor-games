@@ -3,7 +3,7 @@ package com.zacmods.parlorgames.connectfour;
 import com.zacmods.parlorgames.SaveCheck;
 
 /**
- * Connect Four on a 7-wide, 6-tall frame, no Minecraft dependencies. Cells are row * 7 + col with
+ * Four in a Row on a 7-wide, 6-tall frame, no Minecraft dependencies. Cells are row * 7 + col with
  * row 0 at the bottom. Red goes first. Four in a row in any direction wins; a full frame is a draw.
  */
 public final class ConnectFourGame {

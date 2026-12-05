@@ -96,11 +96,11 @@ public class SoloGameScreen extends Screen {
 	private ConnectFourGame c4;
 	/** Mancala: you are always the near (bottom) side; this says whether you move first. */
 	private boolean humanFirst = true;
-	/** Connect Four: whether you play Red (Red moves first). */
+	/** Four in a Row: whether you play Red (Red moves first). */
 	private boolean humanRed = true;
 	/** Earliest time the computer may start its next move (gives a pause between its turns). */
 	private long aiNotBefore;
-	/** Connect Four 2D drop animation: the cell and when it started. */
+	/** Four in a Row 2D drop animation: the cell and when it started. */
 	private int dropCell = -1;
 	private long dropStart;
 
@@ -409,7 +409,7 @@ public class SoloGameScreen extends Screen {
 		};
 	}
 
-	/** The colour name of the first (or second) Connect Four side, from the dyes the set was made with. */
+	/** The colour name of the first (or second) Four in a Row side, from the dyes the set was made with. */
 	private Component discName(boolean first) {
 		return Component.translatable("parlorgames.dye." + DiscColors.dyes(storage.woods(true).dyes())[first ? 0 : 1]);
 	}
@@ -1229,7 +1229,7 @@ public class SoloGameScreen extends Screen {
 		}
 	}
 
-	/** A Connect Four disc in any colour: a darker rim, the body, and a small highlight. */
+	/** A Four in a Row disc in any colour: a darker rim, the body, and a small highlight. */
 	private void drawDisc(GuiGraphicsExtractor g, int x, int y, int color, int alpha) {
 		int body = (alpha << 24) | (color & 0xFFFFFF);
 		int rim = (alpha << 24) | (scale(color, 0.68f) & 0xFFFFFF);

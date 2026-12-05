@@ -18,7 +18,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 /**
  * The wood(s) a game was crafted from. {@code second} is empty for one-wood games (Go).
  * {@code seeds} is the kind of seeds a Mancala game was made with, and {@code dyes} the two disc
- * colours of a Connect Four game ("first,second"); both are empty for other games.
+ * colours of a Four in a Row game ("first,second"); both are empty for other games.
  */
 public record BoardWoods(String first, String second, String seeds, String dyes) implements TooltipProvider {
 	public static final Codec<BoardWoods> CODEC = RecordCodecBuilder.create(instance -> instance.group(

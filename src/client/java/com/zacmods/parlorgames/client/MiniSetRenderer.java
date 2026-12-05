@@ -132,7 +132,7 @@ public class MiniSetRenderer implements BlockEntityRenderer<MiniSetBlockEntity, 
 		s.valid = true;
 	}
 
-	/** Shared set-up for the box-built minis (Mancala, Connect Four): one block, no cells. */
+	/** Shared set-up for the box-built minis (Mancala, Four in a Row): one block, no cells. */
 	private static void startBoxes(MiniSetBlockEntity be, BoardRenderState s, Direction facing, Direction right) {
 		s.part = 0;
 		s.blocks = 1;

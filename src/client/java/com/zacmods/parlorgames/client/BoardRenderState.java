@@ -53,7 +53,7 @@ public class BoardRenderState extends BlockEntityRenderState {
 
 	/**
 	 * Free-form boxes in board-local space (x, y above the origin block's bottom, z), used by the
-	 * Mancala board and the Connect Four frame. Kinds: solid smooth, solid wood, see-through.
+	 * Mancala board and the Four in a Row frame. Kinds: solid smooth, solid wood, see-through.
 	 */
 	public static final int BOX_SOLID = 0, BOX_WOOD = 1, BOX_GHOST = 2;
 	public static final int MAX_BOXES = 2500;

@@ -46,7 +46,7 @@ public class InstructionsScreen extends Screen {
 			Identifier.withDefaultNamespace("textures/item/beetroot_seeds.png"),
 			Identifier.withDefaultNamespace("textures/item/pumpkin_seeds.png"),
 			Identifier.withDefaultNamespace("textures/item/melon_seeds.png")};
-	/** Any two different dyes work for Connect Four; the page cycles through pairs. */
+	/** Any two different dyes work for Four in a Row; the page cycles through pairs. */
 	private static final String[] DYES = com.zacmods.parlorgames.connectfour.DiscColors.DYES;
 
 	private static Identifier dye(int i) {

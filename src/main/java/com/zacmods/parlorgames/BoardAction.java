@@ -12,7 +12,7 @@ public final class BoardAction {
 	public static final int GO_NEW = 8;
 	public static final int NEW_REVERSI = 9;
 	public static final int NEW_GOMOKU = 10;
-	/** New game on a one-game board (Mancala, Connect Four). */
+	/** New game on a one-game board (Mancala, Four in a Row). */
 	public static final int NEW_GAME = 11;
 
 	private BoardAction() {

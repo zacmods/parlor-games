@@ -36,7 +36,7 @@ public class MiniSetBlock extends BaseEntityBlock {
 	/** Mini Mancala: a narrow board running left to right. */
 	private static final VoxelShape MANCALA_NS = Block.box(0.0, 0.0, 4.0, 16.0, 2.0, 12.0);
 	private static final VoxelShape MANCALA_EW = Block.box(4.0, 0.0, 0.0, 12.0, 2.0, 16.0);
-	/** Mini Connect Four: an upright frame on a foot. */
+	/** Mini Four in a Row: an upright frame on a foot. */
 	private static final VoxelShape C4_NS = Shapes.or(Block.box(0.0, 0.0, 5.0, 16.0, 1.0, 11.0), Block.box(1.0, 1.0, 7.0, 15.0, 14.0, 9.0));
 	private static final VoxelShape C4_EW = Shapes.or(Block.box(5.0, 0.0, 0.0, 11.0, 1.0, 16.0), Block.box(7.0, 1.0, 1.0, 9.0, 14.0, 15.0));
 
