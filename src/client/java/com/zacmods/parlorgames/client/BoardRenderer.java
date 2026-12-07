@@ -53,10 +53,6 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 
 	private static final float PX = 1f / 16f;
 
-	private static final int IVORY = 0xFFF2E8D5;
-	private static final int EBONY = 0xFF3B2F2A;
-	private static final int STONE_BLACK = 0xFF2A2A2E;
-	private static final int STONE_WHITE = 0xFFF4F2EA;
 	private static final int GHOST_ALPHA = 0x90;
 
 	private static final int HOVER = 0x40FFFFFF;
@@ -154,6 +150,9 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 
 	/** Fills in the wood surface (and, for Go, the grid) from the woods the board was crafted from. */
 	static void applyWoods(BoardRenderState s, com.zacmods.parlorgames.wood.BoardWoods woods, int cells, boolean go, float gridWidthPx) {
+		String[] stones = com.zacmods.parlorgames.wood.PieceMaterials.pair(woods.stones());
+		s.lightStone = net.minecraft.resources.Identifier.withDefaultNamespace(com.zacmods.parlorgames.wood.PieceMaterials.texture(stones[0]));
+		s.darkStone = net.minecraft.resources.Identifier.withDefaultNamespace(com.zacmods.parlorgames.wood.PieceMaterials.texture(stones[1]));
 		s.woodSurface = true;
 		s.gridLines = 0;
 		if (woods.single()) {
@@ -486,12 +485,14 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 			collector.submitCustomGeometry(poseStack, RenderTypes.solidMovingBlock(), (pose, vc) -> drawSurface(s, pose, vc, lightSprite, darkSprite, light));
 		}
 		TextureAtlasSprite woodSprite = s.lightWood != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightWood)) : sprite;
+		TextureAtlasSprite lightStone = s.lightStone != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightStone)) : sprite;
+		TextureAtlasSprite darkStone = s.darkStone != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.darkStone)) : sprite;
 		collector.submitCustomGeometry(poseStack, RenderTypes.solidMovingBlock(), (pose, vc) -> {
-			drawPieces(s, pose, vc, sprite, light);
+			drawPieces(s, pose, vc, lightStone, darkStone, light);
 			drawBoxes(s, pose, vc, sprite, woodSprite, light, false);
 		});
 		collector.submitCustomGeometry(poseStack, RenderTypes.translucentMovingBlock(), (pose, vc) -> {
-			drawTranslucent(s, pose, vc, sprite, light);
+			drawTranslucent(s, pose, vc, sprite, lightStone, darkStone, light);
 			drawBoxes(s, pose, vc, sprite, woodSprite, light, true);
 		});
 	}
@@ -514,20 +515,20 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		return cell >= 0 && s.cellPart[cell] == s.part;
 	}
 
-	private static int colorFor(int model, boolean light) {
-		if (model == PieceModels.GO_STONE || model == PieceModels.REVERSI_DISC) return light ? STONE_WHITE : STONE_BLACK;
-		return light ? IVORY : EBONY;
-	}
+	/** Pieces show their material's own texture, untinted. */
+	private static final int PIECE_TINT = 0xFFFFFFFF;
 
-	private static void drawPieces(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, int light) {
+	private static void drawPieces(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite lightStone,
+			TextureAtlasSprite darkStone, int light) {
 		int n = s.cells * s.cells;
 		for (int c = 0; c < n; c++) {
 			if (s.model[c] == 0 || !mine(s, c)) continue;
-			drawPiece(s, pose, vc, sprite, light, s.model[c], s.light[c], c, s.lift[c], colorFor(s.model[c], s.light[c]));
+			drawPiece(s, pose, vc, s.light[c] ? lightStone : darkStone, light, s.model[c], s.light[c], c, s.lift[c], PIECE_TINT);
 		}
 	}
 
-	private static void drawTranslucent(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, int light) {
+	private static void drawTranslucent(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
+			TextureAtlasSprite lightStone, TextureAtlasSprite darkStone, int light) {
 		if (s.woodSurface && !s.singleWood && s.lightWhiteAlpha > 0.01f) {
 			// Lighten the light squares when the two woods are too alike.
 			int white = (Math.round(s.lightWhiteAlpha * 255) << 24) | 0xFFFFFF;
@@ -546,8 +547,8 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 			drawHighlight(s, pose, vc, sprite, cell, s.hlStyle[i], s.hlColor[i], s.hlHeight[i]);
 		}
 		if (mine(s, s.ghostCell)) {
-			int color = (colorFor(s.ghostModel, s.ghostLight) & 0x00FFFFFF) | (GHOST_ALPHA << 24);
-			drawPiece(s, pose, vc, sprite, light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
+			int color = (PIECE_TINT & 0x00FFFFFF) | (GHOST_ALPHA << 24);
+			drawPiece(s, pose, vc, s.ghostLight ? lightStone : darkStone, light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
 		}
 	}
 
@@ -565,19 +566,105 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float lz = cellLocalZ(s, cell);
 		float top = s.surfacePx * PX;
 		float k = s.pieceScale * PX;
-		boolean grain = model <= ChessGame.KING;
 		List<float[]> boxes = PieceModels.boxes(model);
-		for (float[] b : boxes) {
+		int n = boxes.size();
+		float[] wb = new float[n * 6];
+		float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, minZ = Float.MAX_VALUE;
+		float maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE, maxZ = -Float.MAX_VALUE;
+		for (int i = 0; i < n; i++) {
+			float[] b = boxes.get(i);
 			float z0 = b[2], z1 = b[5];
 			if (!isLight) {
 				// Mirror so the dark side's knights face the other way.
 				z0 = -b[5];
 				z1 = -b[2];
 			}
-			drawLocalBox(s, pose, vc, sprite, light, color, grain,
-					lx + b[0] * k, top + (b[1] + liftPx) * k, lz + z0 * k,
-					lx + b[3] * k, top + (b[4] + liftPx) * k, lz + z1 * k);
+			float lx0 = lx + b[0] * k, lz0 = lz + z0 * k, lx1 = lx + b[3] * k, lz1 = lz + z1 * k;
+			float ax = worldX(s, lx0, lz0), az = worldZ(s, lx0, lz0), bx = worldX(s, lx1, lz1), bz = worldZ(s, lx1, lz1);
+			int j = i * 6;
+			wb[j] = Math.min(ax, bx);
+			wb[j + 1] = top + (b[1] + liftPx) * k;
+			wb[j + 2] = Math.min(az, bz);
+			wb[j + 3] = Math.max(ax, bx);
+			wb[j + 4] = top + (b[4] + liftPx) * k;
+			wb[j + 5] = Math.max(az, bz);
+			minX = Math.min(minX, wb[j]);
+			minY = Math.min(minY, wb[j + 1]);
+			minZ = Math.min(minZ, wb[j + 2]);
+			maxX = Math.max(maxX, wb[j + 3]);
+			maxY = Math.max(maxY, wb[j + 4]);
+			maxZ = Math.max(maxZ, wb[j + 5]);
 		}
+		// One texture mapping for the whole piece, so touching and overlapping boxes line up. The texture is
+		// spread over the piece (at most 4 texels per board pixel), so even small pieces show the material,
+		// including Gilded Blackstone's gold. Any spare texture is used for a per-square offset, for variety.
+		float extent = Math.max(maxX - minX, Math.max(maxY - minY, maxZ - minZ));
+		float texels = Math.min(64f, 16f / Math.max(extent, 1e-4f));
+		int hash = cell * 0x9E3779B1;
+		float spareX = 16f - (maxX - minX) * texels, spareY = 16f - (maxY - minY) * texels, spareZ = 16f - (maxZ - minZ) * texels;
+		float ox = minX - offset(hash, spareX) / texels;
+		float oy = maxY + offset(hash >>> 8, spareY) / texels;
+		float oz = minZ - offset(hash >>> 16, spareZ) / texels;
+		for (int i = 0; i < n; i++) {
+			int j = i * 6;
+			drawMaterialBox(pose, vc, sprite, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3], wb[j + 4], wb[j + 5],
+					ox, oy, oz, texels);
+		}
+	}
+
+	private static float offset(int hash, float spare) {
+		if (spare <= 0.5f) return 0f;
+		return (hash & 0xFF) / 255f * spare;
+	}
+
+	/**
+	 * A piece box textured by position: u/v come from the box's place on the whole piece (texels per block
+	 * {@code t}, measured from {@code ox}, the top {@code oy} and {@code oz}), so faces that meet match up.
+	 */
+	private static void drawMaterialBox(PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, int light, int color,
+			float x0, float y0, float z0, float x1, float y1, float z1, float ox, float oy, float oz, float t) {
+		float u0 = sprite.getU0(), v0 = sprite.getV0();
+		float du = (sprite.getU1() - u0) / 16f, dv = (sprite.getV1() - v0) / 16f;
+		float ux0 = u0 + du * tex((x0 - ox) * t), ux1 = u0 + du * tex((x1 - ox) * t);
+		float uz0 = u0 + du * tex((z0 - oz) * t), uz1 = u0 + du * tex((z1 - oz) * t);
+		float vz0 = v0 + dv * tex((z0 - oz) * t), vz1 = v0 + dv * tex((z1 - oz) * t);
+		float vy1 = v0 + dv * tex((oy - y1) * t), vy0 = v0 + dv * tex((oy - y0) * t);
+		int up = shade(color, SHADE_UP), down = shade(color, SHADE_DOWN), ns = shade(color, SHADE_NS), ew = shade(color, SHADE_EW);
+		quad(pose, vc, light, up, 0, 1, 0,
+				x0, y1, z1, ux0, vz1,
+				x1, y1, z1, ux1, vz1,
+				x1, y1, z0, ux1, vz0,
+				x0, y1, z0, ux0, vz0);
+		quad(pose, vc, light, down, 0, -1, 0,
+				x0, y0, z0, ux0, vz0,
+				x1, y0, z0, ux1, vz0,
+				x1, y0, z1, ux1, vz1,
+				x0, y0, z1, ux0, vz1);
+		quad(pose, vc, light, ns, 0, 0, -1,
+				x1, y0, z0, ux1, vy0,
+				x0, y0, z0, ux0, vy0,
+				x0, y1, z0, ux0, vy1,
+				x1, y1, z0, ux1, vy1);
+		quad(pose, vc, light, ns, 0, 0, 1,
+				x0, y0, z1, ux0, vy0,
+				x1, y0, z1, ux1, vy0,
+				x1, y1, z1, ux1, vy1,
+				x0, y1, z1, ux0, vy1);
+		quad(pose, vc, light, ew, -1, 0, 0,
+				x0, y0, z0, uz0, vy0,
+				x0, y0, z1, uz1, vy0,
+				x0, y1, z1, uz1, vy1,
+				x0, y1, z0, uz0, vy1);
+		quad(pose, vc, light, ew, 1, 0, 0,
+				x1, y0, z1, uz1, vy0,
+				x1, y0, z0, uz0, vy0,
+				x1, y1, z0, uz0, vy1,
+				x1, y1, z1, uz1, vy1);
+	}
+
+	/** Keeps a texel coordinate on the sprite. */
+	private static float tex(float texel) {
+		return Math.max(0f, Math.min(16f, texel));
 	}
 
 	private static float worldX(BoardRenderState s, float lx, float lz) {

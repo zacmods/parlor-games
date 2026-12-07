@@ -44,6 +44,8 @@ public class BoardRenderState extends BlockEntityRenderState {
 	public boolean woodSurface;
 	public boolean singleWood;
 	public net.minecraft.resources.Identifier lightWood, darkWood;
+	/** Block textures the light and dark pieces are made of (see PieceMaterials). */
+	public net.minecraft.resources.Identifier lightStone, darkStone;
 	/** Contrast adjustment: dark squares are multiplied by this, light squares get this much white on top. */
 	public float darkMultiplier = 1f, lightWhiteAlpha = 0f;
 
