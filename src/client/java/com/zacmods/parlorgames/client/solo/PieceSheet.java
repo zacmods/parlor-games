@@ -66,6 +66,7 @@ final class PieceSheet {
 			NativeImage out = texture.getPixels();
 			int cellW = w / 8, cellH = h / 4;
 			int lightLedge = PieceMaterials.ledgeColor2d(light), darkLedge = PieceMaterials.ledgeColor2d(dark);
+			boolean lightFill = PieceMaterials.outlineInPieceColor(light), darkFill = PieceMaterials.outlineInPieceColor(dark);
 			for (int y = 0; y < h; y++) {
 				for (int x = 0; x < w; x++) {
 					int argb = base.getPixel(x, y);
@@ -75,7 +76,12 @@ final class PieceSheet {
 					// Chess pieces in a material with ledges (Gilded Blackstone, Obsidian): the top-facing pixels
 					// just inside the outline take the ledge colour, so the dark shape stays readable.
 					int ledge = row == 0 ? lightLedge : (row == 1 ? darkLedge : 0);
-					if (ledge != 0 && col < 6 && isLedge(base, x, y, cellH)) out1 = ledgePixel(argb, ledge);
+					if (ledge != 0 && col < 6 && isLedge(base, x, y, cellW, cellH)) out1 = ledgePixel(argb, ledge);
+					// On those very dark pieces the pale outline fights the look, so it takes the piece's own colour.
+					boolean fillOutline = row == 0 ? lightFill : (row == 1 && darkFill);
+					if (fillOutline && col < 6 && tex != null && (argb >>> 24) != 0 && factor(argb) < 0) {
+						out1 = recolorWith(argb, tex, x % cellW, y % cellH, cellW, cellH, 0.85f);
+					}
 					out.setPixel(x, y, out1);
 				}
 			}
@@ -104,14 +110,31 @@ final class PieceSheet {
 		Float factor = FACTORS.get(argb & 0xFFFFFF);
 		float k = factor == null ? 1f : factor;
 		if (k < 0) return argb;
+		return recolorWith(argb, tex, x, y, cellW, cellH, k);
+	}
+
+	/** The material's texel under this sprite pixel, scaled by {@code k}, keeping the pixel's alpha. */
+	private static int recolorWith(int argb, NativeImage tex, int x, int y, int cellW, int cellH, float k) {
+		int alpha = argb >>> 24;
 		int size = tex.getWidth();
 		int t = tex.getPixel(x * size / cellW, y * size / cellH);
 		int r = clamp(((t >> 16) & 0xFF) * k), g = clamp(((t >> 8) & 0xFF) * k), b = clamp((t & 0xFF) * k);
 		return (alpha << 24) | (r << 16) | (g << 8) | b;
 	}
 
+	/**
+	 * A flat ledge pixel: a ledge candidate with another one beside it, so diagonal edges (single steps)
+	 * stay plain and the accent only marks the real ledges.
+	 */
+	private static boolean isLedge(NativeImage base, int x, int y, int cellW, int cellH) {
+		if (!isLedgeCandidate(base, x, y, cellH)) return false;
+		boolean left = x % cellW > 0 && isLedgeCandidate(base, x - 1, y, cellH);
+		boolean right = x % cellW < cellW - 1 && isLedgeCandidate(base, x + 1, y, cellH);
+		return left || right;
+	}
+
 	/** A body pixel whose pixel above (in the same sprite) is empty or part of the outline. */
-	private static boolean isLedge(NativeImage base, int x, int y, int cellH) {
+	private static boolean isLedgeCandidate(NativeImage base, int x, int y, int cellH) {
 		int argb = base.getPixel(x, y);
 		if ((argb >>> 24) == 0 || factor(argb) < 0) return false;
 		if (y % cellH == 0) return true;

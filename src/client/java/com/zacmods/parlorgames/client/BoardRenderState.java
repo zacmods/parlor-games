@@ -49,6 +49,8 @@ public class BoardRenderState extends BlockEntityRenderState {
 	/** Ledge textures and tints for chess pieces (null texture = plain); see PieceMaterials.ledgeTexture. */
 	public net.minecraft.resources.Identifier lightLedge, darkLedge;
 	public int lightLedgeTint = 0xFFFFFFFF, darkLedgeTint = 0xFFFFFFFF;
+	/** True when the ledge texture is just a thin trim line along the top edges (see PieceMaterials.ledgeIsTrim). */
+	public boolean lightLedgeTrim, darkLedgeTrim;
 	/** Contrast adjustment: dark squares are multiplied by this, light squares get this much white on top. */
 	public float darkMultiplier = 1f, lightWhiteAlpha = 0f;
 

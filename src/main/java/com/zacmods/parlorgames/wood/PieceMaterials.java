@@ -28,8 +28,9 @@ public final class PieceMaterials {
 	}
 
 	/**
-	 * Texture for the upward-facing ledges of chess pieces in this material (crown, collars, top of the base),
-	 * so dark pieces keep their shape: gold on Gilded Blackstone, a purple sheen on Obsidian. Null for none.
+	 * Texture that picks out the shape of chess pieces in this material, so dark pieces keep their shape:
+	 * thin gold lines on Gilded Blackstone (see {@link #ledgeIsTrim}), a purple sheen on Obsidian's ledges.
+	 * Null for none.
 	 */
 	public static String ledgeTexture(String material) {
 		return switch (material) {
@@ -37,6 +38,22 @@ public final class PieceMaterials {
 			case "obsidian" -> "block/amethyst_block";
 			default -> null;
 		};
+	}
+
+	/**
+	 * True when the ledge texture is only a thin line along the top edges of each tier (an accent, for
+	 * Gilded Blackstone); false when it covers the upward-facing ledges themselves (Obsidian's sheen).
+	 */
+	public static boolean ledgeIsTrim(String material) {
+		return material.equals("gilded_blackstone");
+	}
+
+	/**
+	 * On the 2D screen, whether the sprite's light outline takes the piece's own colour instead: on very
+	 * dark pieces with an accent the pale outline would fight the look.
+	 */
+	public static boolean outlineInPieceColor(String material) {
+		return material.equals("gilded_blackstone") || material.equals("obsidian");
 	}
 
 	/** Tint (ARGB) for those ledges in the world; Obsidian's is darkened so the purple stays subtle. */
