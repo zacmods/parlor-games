@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import com.zacmods.parlorgames.ParlorGames;
+import com.zacmods.parlorgames.wood.PieceMaterials;
 import com.zacmods.parlorgames.recipe.WoodBoardRecipe;
 import com.zacmods.parlorgames.wood.Woods;
 
@@ -36,8 +37,10 @@ public class InstructionsScreen extends Screen {
 			"minecraft:oak", "minecraft:spruce", "minecraft:birch", "minecraft:jungle", "minecraft:acacia", "minecraft:dark_oak",
 			"minecraft:mangrove", "minecraft:cherry", "minecraft:pale_oak", "minecraft:bamboo", "minecraft:crimson", "minecraft:warped"};
 
-	private static final Identifier QUARTZ = Identifier.withDefaultNamespace("textures/block/quartz_block_side.png");
-	private static final Identifier DEEPSLATE = Identifier.withDefaultNamespace("textures/block/polished_deepslate.png");
+	/** The light and dark slots take any piece material; the page cycles through them like the woods. */
+	private static Identifier material(String[] materials, int i) {
+		return Identifier.withDefaultNamespace("textures/" + PieceMaterials.texture(materials[Math.floorMod(i, materials.length)]) + ".png");
+	}
 	private static final Identifier PAPER = Identifier.withDefaultNamespace("textures/item/paper.png");
 	private static final Identifier REDSTONE = Identifier.withDefaultNamespace("textures/item/redstone.png");
 	/** Any of these seeds works in Mancala recipes; the page cycles through them like the woods. */
@@ -271,8 +274,8 @@ public class InstructionsScreen extends Screen {
 				slot(g, x, y);
 				char c = row < pattern.length && col < pattern[row].length() ? pattern[row].charAt(col) : ' ';
 				switch (c) {
-					case 'Q' -> icon(g, QUARTZ, x, y);
-					case 'D' -> icon(g, DEEPSLATE, x, y);
+					case 'Q' -> icon(g, material(PieceMaterials.LIGHT, step), x, y);
+					case 'D' -> icon(g, material(PieceMaterials.DARK, step + 2), x, y);
 					case 'P' -> icon(g, PAPER, x, y);
 					case 'R' -> icon(g, REDSTONE, x, y);
 					case 'E' -> icon(g, SEEDS[step % SEEDS.length], x, y);

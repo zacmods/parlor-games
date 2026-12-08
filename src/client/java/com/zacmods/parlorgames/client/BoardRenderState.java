@@ -44,6 +44,13 @@ public class BoardRenderState extends BlockEntityRenderState {
 	public boolean woodSurface;
 	public boolean singleWood;
 	public net.minecraft.resources.Identifier lightWood, darkWood;
+	/** Block textures the light and dark pieces are made of (see PieceMaterials). */
+	public net.minecraft.resources.Identifier lightStone, darkStone;
+	/** Ledge textures and tints for chess pieces (null texture = plain); see PieceMaterials.ledgeTexture. */
+	public net.minecraft.resources.Identifier lightLedge, darkLedge;
+	public int lightLedgeTint = 0xFFFFFFFF, darkLedgeTint = 0xFFFFFFFF;
+	/** Texels of the material texture a piece spans (see PieceMaterials.textureSpan). */
+	public float lightSpan = 16f, darkSpan = 16f;
 	/** Contrast adjustment: dark squares are multiplied by this, light squares get this much white on top. */
 	public float darkMultiplier = 1f, lightWhiteAlpha = 0f;
 

@@ -92,7 +92,9 @@ Every game can be made from **any wood**, including oak, spruce, birch, jungle, 
 - **One-wood games** (Go, Five in a Row, Mancala, Four in a Row): all the wood slots must be the same wood. The grid lines switch between dark and light to stay visible on the wood.
 - **Contrast:** if the two woods are too alike (for example oak and birch, or dark oak and mangrove), the dark squares are darkened and the light squares lightened until they're easy to tell apart.
 
-Key: **Q** = Block of Quartz, **D** = Polished Deepslate, **P** = Paper, **R** = Redstone Dust, **S** = Seeds (wheat, beetroot, pumpkin or melon), **r** / **y** = any two different dyes (they set the Four in a Row disc colors; **r** moves first), **W** / **B** = wood (planks for the big boards, slabs for the mini sets), **·** = empty. Every recipe also works flipped left to right.
+Key: **Q** = a light stone (Block of Quartz, Calcite, Bone Block, Polished Diorite or End Stone), **D** = a dark stone (Polished Deepslate, Blackstone, Polished Blackstone, Gilded Blackstone or Obsidian), **P** = Paper, **R** = Redstone Dust, **S** = Seeds (wheat, beetroot, pumpkin or melon), **r** / **y** = any two different dyes (they set the Four in a Row disc colors; **r** moves first), **W** / **B** = wood (planks for the big boards, slabs for the mini sets), **·** = empty. Every recipe also works flipped left to right.
+
+**Piece materials:** the light and dark stones become the pieces of chess, checkers, Reversi, Go and Five in a Row, drawn with that block's own texture in the world and on the 2D screen. Any light stone works with any dark one, and the tooltip names both ("Pieces: Calcite & Blackstone"). Sets crafted before this option existed use quartz and polished deepslate. Mancala and Four in a Row take the stones too, but their pieces come from the seeds and dyes.
 
 | Item | Row 1 | Row 2 | Row 3 |
 | --- | --- | --- | --- |

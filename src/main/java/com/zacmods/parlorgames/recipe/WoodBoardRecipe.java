@@ -22,6 +22,7 @@ import com.zacmods.parlorgames.ModBlocks;
 import com.zacmods.parlorgames.ModComponents;
 import com.zacmods.parlorgames.connectfour.DiscColors;
 import com.zacmods.parlorgames.mancala.SeedStyle;
+import com.zacmods.parlorgames.wood.PieceMaterials;
 import com.zacmods.parlorgames.wood.BoardWoods;
 import com.zacmods.parlorgames.wood.Woods;
 
@@ -29,7 +30,7 @@ import com.zacmods.parlorgames.wood.Woods;
  * Shaped crafting that accepts any wood and remembers which woods were used. Each game has a fixed
  * layout (it also matches flipped left to right). Pattern letters:
  * W / B = wood (planks for the big boards, slabs for the mini sets), Q = block of quartz,
- * D = polished deepslate, P = paper, R = redstone dust, E = seeds (wheat, beetroot, pumpkin or melon;
+ * D = polished deepslate (Q / D take any light / dark piece material, see {@link PieceMaterials}), P = paper, R = redstone dust, E = seeds (wheat, beetroot, pumpkin or melon;
  * the kind is remembered and sets the look of the Mancala pieces), r / y = two different dyes (the
  * Four in a Row disc colours; r is the side that moves first),
  * space = empty.
@@ -134,7 +135,7 @@ public class WoodBoardRecipe extends CustomRecipe {
 	}
 
 	private BoardWoods tryMatch(CraftingInput input, int ox, int oy, String[] p, int[] box, boolean mirror, int pw, int ph) {
-		String woodW = null, woodB = null, seeds = "", dyeR = null, dyeY = null;
+		String woodW = null, woodB = null, seeds = "", dyeR = null, dyeY = null, lightStone = null, darkStone = null;
 		int bw = box[2] - box[0] + 1, bh = box[3] - box[1] + 1;
 		for (int y = 0; y < bh; y++) {
 			for (int x = 0; x < bw; x++) {
@@ -146,10 +147,12 @@ public class WoodBoardRecipe extends CustomRecipe {
 						if (!stack.isEmpty()) return null;
 					}
 					case 'Q' -> {
-						if (!stack.is(Items.QUARTZ_BLOCK)) return null;
+						lightStone = PieceMaterials.lightOf(itemId(stack));
+						if (lightStone == null) return null;
 					}
 					case 'D' -> {
-						if (!stack.is(Items.POLISHED_DEEPSLATE)) return null;
+						darkStone = PieceMaterials.darkOf(itemId(stack));
+						if (darkStone == null) return null;
 					}
 					case 'P' -> {
 						if (!stack.is(Items.PAPER)) return null;
@@ -190,14 +193,27 @@ public class WoodBoardRecipe extends CustomRecipe {
 		if (woodW == null) return null;
 		if (layout.twoWoods) {
 			if (woodB == null || woodB.equals(woodW)) return null;
-			return new BoardWoods(woodW, woodB);
+			return new BoardWoods(woodW, woodB, "", "", stones(lightStone, darkStone));
 		}
 		String dyes = "";
 		if (dyeR != null || dyeY != null) {
 			if (dyeR == null || dyeY == null || dyeR.equals(dyeY)) return null;
 			dyes = DiscColors.spec(dyeR, dyeY);
 		}
-		return new BoardWoods(woodW, "", seeds, dyes);
+		return new BoardWoods(woodW, "", seeds, dyes, stones(lightStone, darkStone));
+	}
+
+	/** The "light,dark" piece materials, or "" for games whose pieces come from seeds or dyes. */
+	private String stones(String light, String dark) {
+		if (light == null || dark == null) return "";
+		return switch (layout) {
+			case MANCALA, MINI_MANCALA, CONNECT_FOUR, MINI_CONNECT_FOUR -> "";
+			default -> PieceMaterials.spec(light, dark);
+		};
+	}
+
+	private static String itemId(ItemStack stack) {
+		return stack.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
 	}
 
 	/**
