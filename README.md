@@ -1,6 +1,6 @@
 # Parlor Games
 
-A Fabric mod for Minecraft Java 26.3 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
+A Fabric mod for Minecraft Java 26.4 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
 
 ## Boards
 
@@ -136,7 +136,7 @@ All games and booklets are also in the Functional Blocks creative tab. Booklets 
 
 ## Requirements
 
-- Minecraft Java 26.3
+- Minecraft Java 26.4
 - Fabric Loader 0.20.1 or newer
 - Fabric API
 - Java 25 (included with the Minecraft launcher)
@@ -145,7 +145,7 @@ Install the mod on both the client and the server.
 
 ## Building the .jar
 
-**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-1.0.0+26.3.jar`, not the `-sources` jar.
+**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-1.0.0+26.4.jar`, not the `-sources` jar.
 
 **On your computer:** install a Java 25 JDK, then run `gradlew build` on Windows or `./gradlew build` on macOS and Linux. The jar is in `build/libs/`. `./gradlew runClient` starts a test copy of Minecraft with the mod.
 
