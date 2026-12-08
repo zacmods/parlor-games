@@ -47,7 +47,8 @@ import com.zacmods.parlorgames.wood.Woods;
  * textures: a dark oak frame, the mod's wooden boards, pixel-art pieces and a classic grey panel.
  */
 public class SoloGameScreen extends Screen {
-	private static final Identifier PIECES = ParlorGames.id("textures/gui/pieces.png");
+	/** Piece sprites in this set's piece materials (built once per material pair). */
+	private Identifier pieces = PieceSheet.PLAIN;
 	private static final Identifier FRAME_WOOD = Identifier.withDefaultNamespace("textures/block/dark_oak_planks.png");
 	/** Computer levels: Novice, Beginner, Medium, Hard, Grandmaster, shown with the matching pickaxe. */
 	private static final int LEVELS = 5;
@@ -288,6 +289,7 @@ public class SoloGameScreen extends Screen {
 
 	@Override
 	protected void init() {
+		pieces = PieceSheet.get(storage.woods(false).stones());
 		switch (type) {
 			case GO, GOMOKU -> cols = rows = goSize;
 			case MANCALA -> {
@@ -1048,7 +1050,7 @@ public class SoloGameScreen extends Screen {
 
 	/** Draws sprite (col, row) from the 128x64 piece sheet on a cell. */
 	private void sprite(GuiGraphicsExtractor g, int cell, int col, int row) {
-		g.blit(RenderPipelines.GUI_TEXTURED, PIECES, cellX(cell), cellY(cell), col * 16, row * 16, cellPx, cellPx, 16, 16, 128, 64);
+		g.blit(RenderPipelines.GUI_TEXTURED, pieces, cellX(cell), cellY(cell), col * 16, row * 16, cellPx, cellPx, 16, 16, 128, 64);
 	}
 
 	private void drawChess(GuiGraphicsExtractor g) {
