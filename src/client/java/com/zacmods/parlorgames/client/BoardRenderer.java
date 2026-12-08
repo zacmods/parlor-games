@@ -159,8 +159,8 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		s.darkLedge = darkLedge == null ? null : net.minecraft.resources.Identifier.withDefaultNamespace(darkLedge);
 		s.lightLedgeTint = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTint(stones[0]);
 		s.darkLedgeTint = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTint(stones[1]);
-		s.lightLedgeTrim = com.zacmods.parlorgames.wood.PieceMaterials.ledgeIsTrim(stones[0]);
-		s.darkLedgeTrim = com.zacmods.parlorgames.wood.PieceMaterials.ledgeIsTrim(stones[1]);
+		s.lightSpan = com.zacmods.parlorgames.wood.PieceMaterials.textureSpan(stones[0]);
+		s.darkSpan = com.zacmods.parlorgames.wood.PieceMaterials.textureSpan(stones[1]);
 		s.woodSurface = true;
 		s.gridLines = 0;
 		if (woods.single()) {
@@ -497,7 +497,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		TextureAtlasSprite darkStone = s.darkStone != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.darkStone)) : sprite;
 		TextureAtlasSprite lightLedge = s.lightLedge != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightLedge)) : null;
 		TextureAtlasSprite darkLedge = s.darkLedge != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.darkLedge)) : null;
-		Ledges ledges = new Ledges(lightLedge, darkLedge, s.lightLedgeTint, s.darkLedgeTint, s.lightLedgeTrim, s.darkLedgeTrim);
+		Ledges ledges = new Ledges(lightLedge, darkLedge, s.lightLedgeTint, s.darkLedgeTint);
 		collector.submitCustomGeometry(poseStack, RenderTypes.solidMovingBlock(), (pose, vc) -> {
 			drawPieces(s, pose, vc, lightStone, darkStone, ledges, light);
 			drawBoxes(s, pose, vc, sprite, woodSprite, light, false);
@@ -530,12 +530,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	private static final int PIECE_TINT = 0xFFFFFFFF;
 
 	/** Ledge sprites (null = none) and tints for each side's chess pieces. */
-	private record Ledges(TextureAtlasSprite light, TextureAtlasSprite dark, int lightTint, int darkTint, boolean lightTrim,
-			boolean darkTrim) {
-		boolean trim(boolean isLight) {
-			return isLight ? lightTrim : darkTrim;
-		}
-
+	private record Ledges(TextureAtlasSprite light, TextureAtlasSprite dark, int lightTint, int darkTint) {
 		TextureAtlasSprite sprite(boolean isLight, int model) {
 			return model >= 1 && model <= ChessGame.KING ? (isLight ? light : dark) : null;
 		}
@@ -552,7 +547,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 			if (s.model[c] == 0 || !mine(s, c)) continue;
 			boolean isLight = s.light[c];
 			drawPiece(s, pose, vc, isLight ? lightStone : darkStone, ledges.sprite(isLight, s.model[c]), ledges.tint(isLight),
-					ledges.trim(isLight), light, s.model[c], isLight, c, s.lift[c], PIECE_TINT);
+					light, s.model[c], isLight, c, s.lift[c], PIECE_TINT);
 		}
 	}
 
@@ -578,7 +573,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		if (mine(s, s.ghostCell)) {
 			int color = (PIECE_TINT & 0x00FFFFFF) | (GHOST_ALPHA << 24);
 			drawPiece(s, pose, vc, s.ghostLight ? lightStone : darkStone, ledges.sprite(s.ghostLight, s.ghostModel),
-					ledges.tint(s.ghostLight), ledges.trim(s.ghostLight), light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
+					ledges.tint(s.ghostLight), light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
 		}
 	}
 
@@ -591,8 +586,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	}
 
 	private static void drawPiece(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
-			TextureAtlasSprite ledge, int ledgeTint, boolean trim, int light, int model, boolean isLight, int cell, float liftPx,
-			int color) {
+			TextureAtlasSprite ledge, int ledgeTint, int light, int model, boolean isLight, int cell, float liftPx, int color) {
 		float lx = cellLocalX(s, cell);
 		float lz = cellLocalZ(s, cell);
 		float top = s.surfacePx * PX;
@@ -627,10 +621,12 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 			maxZ = Math.max(maxZ, wb[j + 5]);
 		}
 		// One texture mapping for the whole piece, so touching and overlapping boxes line up. The texture is
-		// spread over the piece (at most 4 texels per board pixel), so even small pieces show the material,
-		// including Gilded Blackstone's gold. Any spare texture is used for a per-square offset, for variety.
+		// spread over the piece (at most 4 texels per board pixel), so even small pieces show the material.
+		// Gilded Blackstone spans less of its texture, so each piece gets just a few gold flecks. Any spare
+		// texture is used for a per-square offset, for variety.
 		float extent = Math.max(maxX - minX, Math.max(maxY - minY, maxZ - minZ));
-		float texels = Math.min(64f, 16f / Math.max(extent, 1e-4f));
+		float span = isLight ? s.lightSpan : s.darkSpan;
+		float texels = Math.min(64f, span / Math.max(extent, 1e-4f));
 		int hash = cell * 0x9E3779B1;
 		float spareX = 16f - (maxX - minX) * texels, spareY = 16f - (maxY - minY) * texels, spareZ = 16f - (maxZ - minZ) * texels;
 		float ox = minX - offset(hash, spareX) / texels;
@@ -638,67 +634,9 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float oz = minZ - offset(hash >>> 16, spareZ) / texels;
 		for (int i = 0; i < n; i++) {
 			int j = i * 6;
-			drawMaterialBox(pose, vc, sprite, trim ? null : ledge, ledgeTint, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3],
-					wb[j + 4], wb[j + 5], ox, oy, oz, texels);
+			drawMaterialBox(pose, vc, sprite, ledge, ledgeTint, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3], wb[j + 4], wb[j + 5],
+					ox, oy, oz, texels);
 		}
-		if (trim && ledge != null) {
-			// A thin gold line along the top edge of each tier, only where that edge is a real ledge (nothing of
-			// the piece sits on it), so it outlines the shape as an accent.
-			float band = Math.max(0.0015f, TRIM_PX * k);
-			int gold = multiply(color, ledgeTint);
-			for (int i = 0; i < n; i++) drawTrim(pose, vc, ledge, light, gold, wb, n, i, band, ox, oy, oz, texels);
-		}
-	}
-
-	/** Height of the gold trim line, in piece-model pixels. */
-	private static final float TRIM_PX = 0.3f;
-	/** How far the trim sits outside the face, so it never fights the stone for the same pixels. */
-	private static final float TRIM_OUT = 0.0008f;
-
-	/** Gold strips on the four sides of box {@code i}, just under its top edge, on each side that is a ledge. */
-	private static void drawTrim(PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite gold, int light, int color, float[] wb,
-			int n, int i, float band, float ox, float oy, float oz, float t) {
-		int j = i * 6;
-		float x0 = wb[j], y1 = wb[j + 4], z0 = wb[j + 2], x1 = wb[j + 3], z1 = wb[j + 5];
-		float h = Math.min(band, (y1 - wb[j + 1]) * 0.5f);
-		float yb = y1 - h, e = TRIM_OUT;
-		float u0 = gold.getU0(), v0 = gold.getV0();
-		float du = (gold.getU1() - u0) / 16f, dv = (gold.getV1() - v0) / 16f;
-		float ua = u0 + du * tex((x0 - ox) * t), ub = u0 + du * tex((x1 - ox) * t);
-		float uc = u0 + du * tex((z0 - oz) * t), ud = u0 + du * tex((z1 - oz) * t);
-		float vb = v0 + dv * tex((oy - yb) * t), vt = v0 + dv * tex((oy - y1) * t);
-		int ns = shade(color, SHADE_NS), ew = shade(color, SHADE_EW);
-		if (!covered(wb, n, i, 0)) quad(pose, vc, light, ns, 0, 0, -1,
-				x1 + e, yb, z0 - e, ub, vb, x0 - e, yb, z0 - e, ua, vb, x0 - e, y1, z0 - e, ua, vt, x1 + e, y1, z0 - e, ub, vt);
-		if (!covered(wb, n, i, 1)) quad(pose, vc, light, ns, 0, 0, 1,
-				x0 - e, yb, z1 + e, ua, vb, x1 + e, yb, z1 + e, ub, vb, x1 + e, y1, z1 + e, ub, vt, x0 - e, y1, z1 + e, ua, vt);
-		if (!covered(wb, n, i, 2)) quad(pose, vc, light, ew, -1, 0, 0,
-				x0 - e, yb, z0 - e, uc, vb, x0 - e, yb, z1 + e, ud, vb, x0 - e, y1, z1 + e, ud, vt, x0 - e, y1, z0 - e, uc, vt);
-		if (!covered(wb, n, i, 3)) quad(pose, vc, light, ew, 1, 0, 0,
-				x1 + e, yb, z1 + e, ud, vb, x1 + e, yb, z0 - e, uc, vb, x1 + e, y1, z0 - e, uc, vt, x1 + e, y1, z1 + e, ud, vt);
-	}
-
-	/**
-	 * Whether the top edge of box {@code i} on one side (0 = -z, 1 = +z, 2 = -x, 3 = +x) has another box of the
-	 * piece sitting on or reaching past it, so it isn't a visible ledge.
-	 */
-	private static boolean covered(float[] wb, int n, int i, int side) {
-		int a = i * 6;
-		float eps = 1e-4f;
-		for (int k = 0; k < n; k++) {
-			if (k == i) continue;
-			int b = k * 6;
-			// Box k must reach from at or below box i's top to above it.
-			if (wb[b + 1] > wb[a + 4] + eps || wb[b + 4] <= wb[a + 4] + eps) continue;
-			boolean reaches = switch (side) {
-				case 0 -> wb[b + 2] <= wb[a + 2] + eps && wb[b + 3] > wb[a] + eps && wb[b] < wb[a + 3] - eps;
-				case 1 -> wb[b + 5] >= wb[a + 5] - eps && wb[b + 3] > wb[a] + eps && wb[b] < wb[a + 3] - eps;
-				case 2 -> wb[b] <= wb[a] + eps && wb[b + 5] > wb[a + 2] + eps && wb[b + 2] < wb[a + 5] - eps;
-				default -> wb[b + 3] >= wb[a + 3] - eps && wb[b + 5] > wb[a + 2] + eps && wb[b + 2] < wb[a + 5] - eps;
-			};
-			if (reaches) return true;
-		}
-		return false;
 	}
 
 	private static float offset(int hash, float spare) {

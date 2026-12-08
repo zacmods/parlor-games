@@ -28,24 +28,20 @@ public final class PieceMaterials {
 	}
 
 	/**
-	 * Texture that picks out the shape of chess pieces in this material, so dark pieces keep their shape:
-	 * thin gold lines on Gilded Blackstone (see {@link #ledgeIsTrim}), a purple sheen on Obsidian's ledges.
-	 * Null for none.
+	 * Texture for the upward-facing ledges of chess pieces in this material in the world (crown, collars,
+	 * top of the base), so very dark pieces keep their shape: a purple sheen on Obsidian. Null for none.
+	 * (Gilded Blackstone shows only its own gold flecks in the world; see {@link #textureSpan}.)
 	 */
 	public static String ledgeTexture(String material) {
-		return switch (material) {
-			case "gilded_blackstone" -> "block/gold_block";
-			case "obsidian" -> "block/amethyst_block";
-			default -> null;
-		};
+		return material.equals("obsidian") ? "block/amethyst_block" : null;
 	}
 
 	/**
-	 * True when the ledge texture is only a thin line along the top edges of each tier (an accent, for
-	 * Gilded Blackstone); false when it covers the upward-facing ledges themselves (Obsidian's sheen).
+	 * How many texels of the block texture a piece spans in the world (at most 16, the whole texture).
+	 * Gilded Blackstone uses less of its texture per piece, so each piece shows only a few gold flecks.
 	 */
-	public static boolean ledgeIsTrim(String material) {
-		return material.equals("gilded_blackstone");
+	public static float textureSpan(String material) {
+		return material.equals("gilded_blackstone") ? 9f : 16f;
 	}
 
 	/**
@@ -61,7 +57,7 @@ public final class PieceMaterials {
 		return material.equals("obsidian") ? 0xFF8A8A8A : 0xFFFFFFFF;
 	}
 
-	/** Colour (ARGB) of those ledges on the 2D screen, or 0 for none. */
+	/** Colour (ARGB) of ledge accents on the 2D screen (gold on Gilded Blackstone, purple on Obsidian), or 0. */
 	public static int ledgeColor2d(String material) {
 		return switch (material) {
 			case "gilded_blackstone" -> 0xFFF0B83A;
