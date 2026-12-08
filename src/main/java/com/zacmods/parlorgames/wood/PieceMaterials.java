@@ -27,6 +27,32 @@ public final class PieceMaterials {
 		};
 	}
 
+	/**
+	 * Texture for the upward-facing ledges of chess pieces in this material (crown, collars, top of the base),
+	 * so dark pieces keep their shape: gold on Gilded Blackstone, a purple sheen on Obsidian. Null for none.
+	 */
+	public static String ledgeTexture(String material) {
+		return switch (material) {
+			case "gilded_blackstone" -> "block/gold_block";
+			case "obsidian" -> "block/amethyst_block";
+			default -> null;
+		};
+	}
+
+	/** Tint (ARGB) for those ledges in the world; Obsidian's is darkened so the purple stays subtle. */
+	public static int ledgeTint(String material) {
+		return material.equals("obsidian") ? 0xFF8A8A8A : 0xFFFFFFFF;
+	}
+
+	/** Colour (ARGB) of those ledges on the 2D screen, or 0 for none. */
+	public static int ledgeColor2d(String material) {
+		return switch (material) {
+			case "gilded_blackstone" -> 0xFFF0B83A;
+			case "obsidian" -> 0xFF8A5EC0;
+			default -> 0;
+		};
+	}
+
 	/** Which light material an item id is, or null. */
 	public static String lightOf(String itemId) {
 		for (String m : LIGHT) if (itemId(m).equals(itemId)) return m;

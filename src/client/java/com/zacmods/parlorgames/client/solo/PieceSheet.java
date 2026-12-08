@@ -65,12 +65,18 @@ final class PieceSheet {
 			DynamicTexture texture = new DynamicTexture(id::toString, w, h, true);
 			NativeImage out = texture.getPixels();
 			int cellW = w / 8, cellH = h / 4;
+			int lightLedge = PieceMaterials.ledgeColor2d(light), darkLedge = PieceMaterials.ledgeColor2d(dark);
 			for (int y = 0; y < h; y++) {
 				for (int x = 0; x < w; x++) {
 					int argb = base.getPixel(x, y);
 					int row = y / cellH, col = x / cellW;
 					NativeImage tex = materialFor(row, col, lightTex, darkTex);
-					out.setPixel(x, y, tex == null ? argb : recolor(argb, tex, x % cellW, y % cellH, cellW, cellH));
+					int out1 = tex == null ? argb : recolor(argb, tex, x % cellW, y % cellH, cellW, cellH);
+					// Chess pieces in a material with ledges (Gilded Blackstone, Obsidian): the top-facing pixels
+					// just inside the outline take the ledge colour, so the dark shape stays readable.
+					int ledge = row == 0 ? lightLedge : (row == 1 ? darkLedge : 0);
+					if (ledge != 0 && col < 6 && isLedge(base, x, y, cellH)) out1 = ledgePixel(argb, ledge);
+					out.setPixel(x, y, out1);
 				}
 			}
 			texture.upload();
@@ -102,6 +108,26 @@ final class PieceSheet {
 		int t = tex.getPixel(x * size / cellW, y * size / cellH);
 		int r = clamp(((t >> 16) & 0xFF) * k), g = clamp(((t >> 8) & 0xFF) * k), b = clamp((t & 0xFF) * k);
 		return (alpha << 24) | (r << 16) | (g << 8) | b;
+	}
+
+	/** A body pixel whose pixel above (in the same sprite) is empty or part of the outline. */
+	private static boolean isLedge(NativeImage base, int x, int y, int cellH) {
+		int argb = base.getPixel(x, y);
+		if ((argb >>> 24) == 0 || factor(argb) < 0) return false;
+		if (y % cellH == 0) return true;
+		int above = base.getPixel(x, y - 1);
+		return (above >>> 24) == 0 || factor(above) < 0;
+	}
+
+	private static int ledgePixel(int argb, int ledge) {
+		float k = Math.max(0.7f, factor(argb));
+		int r = clamp(((ledge >> 16) & 0xFF) * k), g = clamp(((ledge >> 8) & 0xFF) * k), b = clamp((ledge & 0xFF) * k);
+		return (argb & 0xFF000000) | (r << 16) | (g << 8) | b;
+	}
+
+	private static float factor(int argb) {
+		Float f = FACTORS.get(argb & 0xFFFFFF);
+		return f == null ? 1f : f;
 	}
 
 	private static int clamp(float v) {

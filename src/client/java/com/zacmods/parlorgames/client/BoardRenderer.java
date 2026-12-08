@@ -153,6 +153,12 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		String[] stones = com.zacmods.parlorgames.wood.PieceMaterials.pair(woods.stones());
 		s.lightStone = net.minecraft.resources.Identifier.withDefaultNamespace(com.zacmods.parlorgames.wood.PieceMaterials.texture(stones[0]));
 		s.darkStone = net.minecraft.resources.Identifier.withDefaultNamespace(com.zacmods.parlorgames.wood.PieceMaterials.texture(stones[1]));
+		String lightLedge = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTexture(stones[0]);
+		String darkLedge = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTexture(stones[1]);
+		s.lightLedge = lightLedge == null ? null : net.minecraft.resources.Identifier.withDefaultNamespace(lightLedge);
+		s.darkLedge = darkLedge == null ? null : net.minecraft.resources.Identifier.withDefaultNamespace(darkLedge);
+		s.lightLedgeTint = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTint(stones[0]);
+		s.darkLedgeTint = com.zacmods.parlorgames.wood.PieceMaterials.ledgeTint(stones[1]);
 		s.woodSurface = true;
 		s.gridLines = 0;
 		if (woods.single()) {
@@ -487,12 +493,15 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		TextureAtlasSprite woodSprite = s.lightWood != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightWood)) : sprite;
 		TextureAtlasSprite lightStone = s.lightStone != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightStone)) : sprite;
 		TextureAtlasSprite darkStone = s.darkStone != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.darkStone)) : sprite;
+		TextureAtlasSprite lightLedge = s.lightLedge != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.lightLedge)) : null;
+		TextureAtlasSprite darkLedge = s.darkLedge != null ? atlas.get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, s.darkLedge)) : null;
+		Ledges ledges = new Ledges(lightLedge, darkLedge, s.lightLedgeTint, s.darkLedgeTint);
 		collector.submitCustomGeometry(poseStack, RenderTypes.solidMovingBlock(), (pose, vc) -> {
-			drawPieces(s, pose, vc, lightStone, darkStone, light);
+			drawPieces(s, pose, vc, lightStone, darkStone, ledges, light);
 			drawBoxes(s, pose, vc, sprite, woodSprite, light, false);
 		});
 		collector.submitCustomGeometry(poseStack, RenderTypes.translucentMovingBlock(), (pose, vc) -> {
-			drawTranslucent(s, pose, vc, sprite, lightStone, darkStone, light);
+			drawTranslucent(s, pose, vc, sprite, lightStone, darkStone, ledges, light);
 			drawBoxes(s, pose, vc, sprite, woodSprite, light, true);
 		});
 	}
@@ -518,17 +527,30 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	/** Pieces show their material's own texture, untinted. */
 	private static final int PIECE_TINT = 0xFFFFFFFF;
 
+	/** Ledge sprites (null = none) and tints for each side's chess pieces. */
+	private record Ledges(TextureAtlasSprite light, TextureAtlasSprite dark, int lightTint, int darkTint) {
+		TextureAtlasSprite sprite(boolean isLight, int model) {
+			return model >= 1 && model <= ChessGame.KING ? (isLight ? light : dark) : null;
+		}
+
+		int tint(boolean isLight) {
+			return isLight ? lightTint : darkTint;
+		}
+	}
+
 	private static void drawPieces(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite lightStone,
-			TextureAtlasSprite darkStone, int light) {
+			TextureAtlasSprite darkStone, Ledges ledges, int light) {
 		int n = s.cells * s.cells;
 		for (int c = 0; c < n; c++) {
 			if (s.model[c] == 0 || !mine(s, c)) continue;
-			drawPiece(s, pose, vc, s.light[c] ? lightStone : darkStone, light, s.model[c], s.light[c], c, s.lift[c], PIECE_TINT);
+			boolean isLight = s.light[c];
+			drawPiece(s, pose, vc, isLight ? lightStone : darkStone, ledges.sprite(isLight, s.model[c]), ledges.tint(isLight),
+					light, s.model[c], isLight, c, s.lift[c], PIECE_TINT);
 		}
 	}
 
 	private static void drawTranslucent(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
-			TextureAtlasSprite lightStone, TextureAtlasSprite darkStone, int light) {
+			TextureAtlasSprite lightStone, TextureAtlasSprite darkStone, Ledges ledges, int light) {
 		if (s.woodSurface && !s.singleWood && s.lightWhiteAlpha > 0.01f) {
 			// Lighten the light squares when the two woods are too alike.
 			int white = (Math.round(s.lightWhiteAlpha * 255) << 24) | 0xFFFFFF;
@@ -548,7 +570,8 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		}
 		if (mine(s, s.ghostCell)) {
 			int color = (PIECE_TINT & 0x00FFFFFF) | (GHOST_ALPHA << 24);
-			drawPiece(s, pose, vc, s.ghostLight ? lightStone : darkStone, light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
+			drawPiece(s, pose, vc, s.ghostLight ? lightStone : darkStone, ledges.sprite(s.ghostLight, s.ghostModel),
+					ledges.tint(s.ghostLight), light, s.ghostModel, s.ghostLight, s.ghostCell, 0f, color);
 		}
 	}
 
@@ -561,7 +584,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	}
 
 	private static void drawPiece(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
-			int light, int model, boolean isLight, int cell, float liftPx, int color) {
+			TextureAtlasSprite ledge, int ledgeTint, int light, int model, boolean isLight, int cell, float liftPx, int color) {
 		float lx = cellLocalX(s, cell);
 		float lz = cellLocalZ(s, cell);
 		float top = s.surfacePx * PX;
@@ -607,7 +630,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float oz = minZ - offset(hash >>> 16, spareZ) / texels;
 		for (int i = 0; i < n; i++) {
 			int j = i * 6;
-			drawMaterialBox(pose, vc, sprite, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3], wb[j + 4], wb[j + 5],
+			drawMaterialBox(pose, vc, sprite, ledge, ledgeTint, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3], wb[j + 4], wb[j + 5],
 					ox, oy, oz, texels);
 		}
 	}
@@ -621,8 +644,9 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	 * A piece box textured by position: u/v come from the box's place on the whole piece (texels per block
 	 * {@code t}, measured from {@code ox}, the top {@code oy} and {@code oz}), so faces that meet match up.
 	 */
-	private static void drawMaterialBox(PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, int light, int color,
-			float x0, float y0, float z0, float x1, float y1, float z1, float ox, float oy, float oz, float t) {
+	private static void drawMaterialBox(PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, TextureAtlasSprite ledge,
+			int ledgeTint, int light, int color, float x0, float y0, float z0, float x1, float y1, float z1, float ox, float oy, float oz,
+			float t) {
 		float u0 = sprite.getU0(), v0 = sprite.getV0();
 		float du = (sprite.getU1() - u0) / 16f, dv = (sprite.getV1() - v0) / 16f;
 		float ux0 = u0 + du * tex((x0 - ox) * t), ux1 = u0 + du * tex((x1 - ox) * t);
@@ -630,11 +654,25 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float vz0 = v0 + dv * tex((z0 - oz) * t), vz1 = v0 + dv * tex((z1 - oz) * t);
 		float vy1 = v0 + dv * tex((oy - y1) * t), vy0 = v0 + dv * tex((oy - y0) * t);
 		int up = shade(color, SHADE_UP), down = shade(color, SHADE_DOWN), ns = shade(color, SHADE_NS), ew = shade(color, SHADE_EW);
-		quad(pose, vc, light, up, 0, 1, 0,
-				x0, y1, z1, ux0, vz1,
-				x1, y1, z1, ux1, vz1,
-				x1, y1, z0, ux1, vz0,
-				x0, y1, z0, ux0, vz0);
+		if (ledge != null) {
+			// The upward-facing ledges (crown, collars, top of the base) in the ledge texture: gold or a purple sheen.
+			float lu0 = ledge.getU0(), lv0 = ledge.getV0();
+			float ldu = (ledge.getU1() - lu0) / 16f, ldv = (ledge.getV1() - lv0) / 16f;
+			float lx0 = lu0 + ldu * tex((x0 - ox) * t), lx1 = lu0 + ldu * tex((x1 - ox) * t);
+			float lz0 = lv0 + ldv * tex((z0 - oz) * t), lz1 = lv0 + ldv * tex((z1 - oz) * t);
+			int ledgeUp = shade(multiply(color, ledgeTint), SHADE_UP);
+			quad(pose, vc, light, ledgeUp, 0, 1, 0,
+					x0, y1, z1, lx0, lz1,
+					x1, y1, z1, lx1, lz1,
+					x1, y1, z0, lx1, lz0,
+					x0, y1, z0, lx0, lz0);
+		} else {
+			quad(pose, vc, light, up, 0, 1, 0,
+					x0, y1, z1, ux0, vz1,
+					x1, y1, z1, ux1, vz1,
+					x1, y1, z0, ux1, vz0,
+					x0, y1, z0, ux0, vz0);
+		}
 		quad(pose, vc, light, down, 0, -1, 0,
 				x0, y0, z0, ux0, vz0,
 				x1, y0, z0, ux1, vz0,
@@ -660,6 +698,15 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 				x1, y0, z0, uz0, vy0,
 				x1, y1, z0, uz0, vy1,
 				x1, y1, z1, uz1, vy1);
+	}
+
+	/** Multiplies two ARGB colours channel by channel. */
+	private static int multiply(int a, int b) {
+		int al = ((a >>> 24) * (b >>> 24)) / 255;
+		int r = (((a >> 16) & 0xFF) * ((b >> 16) & 0xFF)) / 255;
+		int g = (((a >> 8) & 0xFF) * ((b >> 8) & 0xFF)) / 255;
+		int bl = ((a & 0xFF) * (b & 0xFF)) / 255;
+		return (al << 24) | (r << 16) | (g << 8) | bl;
 	}
 
 	/** Keeps a texel coordinate on the sprite. */
