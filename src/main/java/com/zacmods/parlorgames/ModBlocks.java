@@ -13,7 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -76,11 +76,11 @@ public final class ModBlocks {
 
 	private static BlockBehaviour.Properties boardProperties() {
 		// Blast-proof: an explosion can't wreck a game (or lose the woods it was made from).
-		return BlockBehaviour.Properties.of().strength(1.0F).explosionResistance(1200.0F).sound(SoundType.WOOD).noOcclusion();
+		return BlockBehaviour.Properties.of().strength(1.0F).explosionResistance(1200.0F).sound(BlockSoundSets.WOOD).noOcclusion();
 	}
 
 	private static BlockBehaviour.Properties miniProperties() {
-		return BlockBehaviour.Properties.of().strength(0.5F).explosionResistance(1200.0F).sound(SoundType.WOOD).noOcclusion();
+		return BlockBehaviour.Properties.of().strength(0.5F).explosionResistance(1200.0F).sound(BlockSoundSets.WOOD).noOcclusion();
 	}
 
 	/** The block (and item) that places a board of the given kind. */

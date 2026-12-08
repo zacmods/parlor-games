@@ -46,7 +46,7 @@ public final class ReversiSession implements BoardSession {
 		}
 		boolean black = game.isBlackToMove();
 		int flipped = game.play(cell);
-		host.sound(SoundEvents.WOOD_PLACE, 0.7f, 1.5f);
+		host.sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.7f, 1.5f);
 		if (game.isOver()) {
 			host.sound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.0f);
 			host.broadcast(status());

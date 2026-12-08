@@ -9,11 +9,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -277,7 +278,7 @@ public class SoloGameScreen extends Screen {
 	}
 
 	private void sound(SoundEvent event, float pitch) {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, 0.7F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event), pitch, 0.7F));
 	}
 
 	private void say(Component text, int color) {
@@ -494,7 +495,7 @@ public class SoloGameScreen extends Screen {
 		rebuildWidgets();
 		int result = humanResult();
 		if (result > 0) sound(SoundEvents.PLAYER_LEVELUP, 1.0F);
-		else if (result < 0) sound(SoundEvents.WOOD_HIT, 0.6F);
+		else if (result < 0) sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.6F);
 	}
 
 	/** 1 if the human won, -1 if the computer won, 0 for a draw or unfinished game. */
@@ -592,7 +593,7 @@ public class SoloGameScreen extends Screen {
 			int from = aiPath.get(aiPathIndex), to = aiPath.get(aiPathIndex + 1);
 			boolean jump = Math.abs((to >> 3) - (from >> 3)) == 2;
 			checkers.step(from, to);
-			sound(jump ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, jump ? 1.1F : 1.5F);
+			sound(jump ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), jump ? 1.1F : 1.5F);
 			aiPathIndex++;
 			nextAiStep = System.currentTimeMillis() + 350;
 			if (aiPathIndex >= aiPath.size() - 1) {
@@ -609,7 +610,7 @@ public class SoloGameScreen extends Screen {
 				ChessGame.Move m = (ChessGame.Move) result;
 				boolean capture = chess.pieceAt(m.to()) != 0;
 				chess.play(m);
-				sound(capture ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, capture ? 1.1F : 1.5F);
+				sound(capture ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), capture ? 1.1F : 1.5F);
 				afterMove();
 			}
 			case CHECKERS -> {
@@ -630,7 +631,7 @@ public class SoloGameScreen extends Screen {
 					int before = go.capturedByBlack() + go.capturedByWhite();
 					go.play(p);
 					boolean capture = go.capturedByBlack() + go.capturedByWhite() > before;
-					sound(capture ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, capture ? 1.0F : 1.7F);
+					sound(capture ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), capture ? 1.0F : 1.7F);
 				}
 				afterMove();
 			}
@@ -638,7 +639,7 @@ public class SoloGameScreen extends Screen {
 				int cell = (Integer) result;
 				if (cell >= 0) {
 					reversi.play(cell);
-					sound(SoundEvents.WOOD_PLACE, 1.5F);
+					sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 1.5F);
 					// If you now have no move, the computer goes again.
 					if (reversi.lastWasPass() && !reversi.isOver()) say(Component.translatable("parlorgames.solo.you_pass"), TEXT);
 				}
@@ -647,14 +648,14 @@ public class SoloGameScreen extends Screen {
 			}
 			case GOMOKU -> {
 				gomoku.play((Integer) result);
-				sound(SoundEvents.WOOD_PLACE, 1.7F);
+				sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 1.7F);
 				afterMove();
 			}
 			case MANCALA -> {
 				int pit = (Integer) result;
 				if (pit >= 0) {
 					mancala.play(pit);
-					sound(SoundEvents.WOOD_HIT, 1.8F);
+					sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.8F);
 					if (mancala.lastEvent() == 1 && !mancala.isOver()) say(Component.translatable("parlorgames.solo.computer_again"), TEXT);
 					else if (mancala.lastEvent() == 2) say(Component.translatable("parlorgames.solo.computer_captured", mancala.lastCaptured()), TEXT);
 				}
@@ -672,7 +673,7 @@ public class SoloGameScreen extends Screen {
 	private void startDrop(int cell) {
 		dropCell = cell;
 		dropStart = System.currentTimeMillis();
-		sound(SoundEvents.WOOD_HIT, 1.4F);
+		sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.4F);
 	}
 
 	private void humanPass() {
@@ -715,7 +716,7 @@ public class SoloGameScreen extends Screen {
 		}
 		history.push(snapshot());
 		reversi.play(cell);
-		sound(SoundEvents.WOOD_PLACE, 1.5F);
+		sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 1.5F);
 		say(Component.empty(), TEXT);
 		// If the computer has no move it passes and it's your turn again.
 		if (reversi.lastWasPass() && !reversi.isOver()) say(Component.translatable("parlorgames.solo.computer_passed"), TEXT);
@@ -726,7 +727,7 @@ public class SoloGameScreen extends Screen {
 		if (gomoku.isOver() || !humanTurn() || !gomoku.isLegal(p)) return;
 		history.push(snapshot());
 		gomoku.play(p);
-		sound(SoundEvents.WOOD_PLACE, 1.7F);
+		sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 1.7F);
 		say(Component.empty(), TEXT);
 		afterMove();
 	}
@@ -744,7 +745,7 @@ public class SoloGameScreen extends Screen {
 		}
 		history.push(snapshot());
 		mancala.play(pit);
-		sound(SoundEvents.WOOD_HIT, 1.8F);
+		sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.8F);
 		say(Component.empty(), TEXT);
 		if (mancala.lastEvent() == 1 && !mancala.isOver()) say(Component.translatable("parlorgames.solo.you_again"), TEXT_GOOD);
 		else if (mancala.lastEvent() == 2) say(Component.translatable("parlorgames.solo.you_captured", mancala.lastCaptured()), TEXT_GOOD);
@@ -808,7 +809,7 @@ public class SoloGameScreen extends Screen {
 		chess.play(m);
 		selected = -1;
 		say(Component.empty(), TEXT);
-		sound(capture ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, capture ? 1.1F : 1.5F);
+		sound(capture ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), capture ? 1.1F : 1.5F);
 		afterMove();
 	}
 
@@ -836,7 +837,7 @@ public class SoloGameScreen extends Screen {
 		if (jumping < 0) history.push(snapshot());
 		boolean jump = Math.abs((sq >> 3) - (from >> 3)) == 2;
 		checkers.step(from, sq);
-		sound(jump ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, jump ? 1.1F : 1.5F);
+		sound(jump ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), jump ? 1.1F : 1.5F);
 		say(Component.empty(), TEXT);
 		if (checkers.jumpingPiece() >= 0) {
 			selected = checkers.jumpingPiece();
@@ -864,7 +865,7 @@ public class SoloGameScreen extends Screen {
 				int before = go.capturedByBlack() + go.capturedByWhite();
 				go.play(p);
 				boolean capture = go.capturedByBlack() + go.capturedByWhite() > before;
-				sound(capture ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, capture ? 1.0F : 1.7F);
+				sound(capture ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), capture ? 1.0F : 1.7F);
 				say(Component.empty(), TEXT);
 				afterMove();
 			}
@@ -917,8 +918,10 @@ public class SoloGameScreen extends Screen {
 	// ================================================================ drawing
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
-		super.extractBackground(g, mx, my, delta);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		int mx = (int) g.mouseX();
+		int my = (int) g.mouseY();
+		super.extractBackground(g);
 		this.mouseX = mx;
 		this.mouseY = my;
 		pollComputer();
@@ -956,7 +959,7 @@ public class SoloGameScreen extends Screen {
 			g.enableScissor(boardX, boardY, boardX + boardW, boardY + boardH);
 			for (int y = boardY; y < boardY + boardH; y += tile) {
 				for (int x = boardX; x < boardX + boardW; x += tile) {
-					g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, 0, 0, tile, tile, 16, 16, 16, 16);
+					g.blit(GuiPipeline.TEXTURED, tex, x, y, 0, 0, tile, tile, 16, 16, 16, 16);
 				}
 			}
 			g.disableScissor();
@@ -971,7 +974,7 @@ public class SoloGameScreen extends Screen {
 			boolean dark = ((cell % 8) + (cell / 8)) % 2 == 0;
 			int x = cellX(cell), y = cellY(cell);
 			int u = (screenCol(cell) % 4) * 4, v = (screenRow(cell) % 4) * 4;
-			g.blit(RenderPipelines.GUI_TEXTURED, dark ? darkTex : lightTex, x, y, u, v, cellPx, cellPx, 4, 4, 16, 16);
+			g.blit(GuiPipeline.TEXTURED, dark ? darkTex : lightTex, x, y, u, v, cellPx, cellPx, 4, 4, 16, 16);
 			if (dark && darkShade > 2) g.fill(x, y, x + cellPx, y + cellPx, darkShade << 24);
 			if (!dark && lightShade > 2) g.fill(x, y, x + cellPx, y + cellPx, (lightShade << 24) | 0xFFFFFF);
 		}
@@ -999,7 +1002,7 @@ public class SoloGameScreen extends Screen {
 		g.enableScissor(x0, y0, x1, y1);
 		for (int y = y0; y < y1; y += 16) {
 			for (int x = x0; x < x1; x += 16) {
-				g.blit(RenderPipelines.GUI_TEXTURED, FRAME_WOOD, x, y, 0, 0, 16, 16, 16, 16);
+				g.blit(GuiPipeline.TEXTURED, FRAME_WOOD, x, y, 0, 0, 16, 16, 16, 16);
 			}
 		}
 		g.disableScissor();
@@ -1050,7 +1053,7 @@ public class SoloGameScreen extends Screen {
 
 	/** Draws sprite (col, row) from the 128x64 piece sheet on a cell. */
 	private void sprite(GuiGraphicsExtractor g, int cell, int col, int row) {
-		g.blit(RenderPipelines.GUI_TEXTURED, pieces, cellX(cell), cellY(cell), col * 16, row * 16, cellPx, cellPx, 16, 16, 128, 64);
+		g.blit(GuiPipeline.TEXTURED, pieces, cellX(cell), cellY(cell), col * 16, row * 16, cellPx, cellPx, 16, 16, 128, 64);
 	}
 
 	private void drawChess(GuiGraphicsExtractor g) {
@@ -1283,8 +1286,8 @@ public class SoloGameScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-		super.extractRenderState(g, mx, my, delta);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		if (type == SoloGameType.MANCALA) drawMancalaCounts(g);
 		int x = panelX + 8;
 		int y = panelY + 8;
@@ -1298,7 +1301,7 @@ public class SoloGameScreen extends Screen {
 				+ Component.translatable("parlorgames.solo.level." + level).getString();
 		g.text(this.font, (humanToMove ? "▶ " : "   ") + you, x, y, TEXT, false);
 		y += 12;
-		g.blit(RenderPipelines.GUI_TEXTURED, LEVEL_ICONS[level], x + 9, y - 3, 0, 0, 12, 12, 16, 16, 16, 16);
+		g.blit(GuiPipeline.TEXTURED, LEVEL_ICONS[level], x + 9, y - 3, 0, 0, 12, 12, 16, 16, 16, 16);
 		g.text(this.font, (!humanToMove && !gameOver() ? "▶ " : "   ") + "   " + cpu, x, y, TEXT, false);
 		y += 16;
 

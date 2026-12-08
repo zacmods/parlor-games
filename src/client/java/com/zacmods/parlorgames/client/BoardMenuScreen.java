@@ -123,8 +123,8 @@ public class BoardMenuScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		String title = this.title.getString();
 		String status = statusLine.getString();
 		int top = this.height / 2 - 90;

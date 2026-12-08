@@ -60,7 +60,7 @@ public final class GoSession implements BoardSession {
 				switch (r) {
 					case OK -> {
 						boolean captured = game.capturedByBlack() + game.capturedByWhite() > capturedBefore;
-						host.sound(captured ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, 0.6f, captured ? 1.0f : 1.7f);
+						host.sound(captured ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.6f, captured ? 1.0f : 1.7f);
 						host.broadcast(Component.translatable("parlorgames.msg.go_played", colour(black), colour(!black)));
 						host.sync();
 					}

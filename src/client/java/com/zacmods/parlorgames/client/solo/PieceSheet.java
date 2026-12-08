@@ -8,7 +8,8 @@ import java.util.Optional;
 import com.mojang.blaze3d.platform.NativeImage;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -62,8 +63,8 @@ final class PieceSheet {
 			if (base == null || lightTex == null || darkTex == null) return PLAIN;
 			Identifier id = ParlorGames.id("dynamic/pieces_" + light + "_" + dark);
 			int w = base.getWidth(), h = base.getHeight();
-			DynamicTexture texture = new DynamicTexture(id::toString, w, h, true);
-			NativeImage out = texture.getPixels();
+			// The texture takes ownership of this image, so it is not closed here.
+			NativeImage out = new NativeImage(w, h, true);
 			int cellW = w / 8, cellH = h / 4;
 			int lightLedge = PieceMaterials.ledgeColor2d(light), darkLedge = PieceMaterials.ledgeColor2d(dark);
 			boolean lightFill = PieceMaterials.outlineInPieceColor(light), darkFill = PieceMaterials.outlineInPieceColor(dark);
@@ -85,8 +86,8 @@ final class PieceSheet {
 					out.setPixel(x, y, out1);
 				}
 			}
-			texture.upload();
-			Minecraft.getInstance().getTextureManager().register(id, texture);
+			TextureResources texture = TextureResources.from2dImage(id::toString, out);
+			Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(texture));
 			return id;
 		} catch (Exception e) {
 			ParlorGames.LOGGER.warn("Couldn't build piece sprites for {} and {}: {}", light, dark, e.toString());
