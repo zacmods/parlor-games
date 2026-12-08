@@ -9,6 +9,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -277,7 +278,7 @@ public class SoloGameScreen extends Screen {
 	}
 
 	private void sound(SoundEvent event, float pitch) {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, 0.7F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event), pitch, 0.7F));
 	}
 
 	private void say(Component text, int color) {
