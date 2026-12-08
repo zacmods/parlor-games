@@ -146,7 +146,7 @@ public final class ChessSession implements BoardSession {
 		Component next = Component.translatable(game.isWhiteToMove() ? "parlorgames.side.white" : "parlorgames.side.black");
 		String moveText = ChessGame.squareName(move.from()) + " → " + ChessGame.squareName(move.to());
 		String key = game.isInCheck(game.isWhiteToMove()) ? "parlorgames.msg.moved_check" : "parlorgames.msg.moved";
-		host.sound(capture ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, 0.7f, capture ? 1.1f : 1.5f);
+		host.sound(capture ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.7f, capture ? 1.1f : 1.5f);
 		host.broadcast(Component.translatable(key, side, moveText, next));
 	}
 

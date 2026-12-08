@@ -48,7 +48,7 @@ public final class GomokuSession implements BoardSession {
 		}
 		boolean black = game.isBlackToMove();
 		game.play(p);
-		host.sound(SoundEvents.WOOD_PLACE, 0.6f, 1.7f);
+		host.sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.6f, 1.7f);
 		if (game.isOver()) {
 			host.sound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.0f);
 			host.broadcast(status());

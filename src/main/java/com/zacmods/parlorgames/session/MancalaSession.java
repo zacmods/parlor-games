@@ -56,7 +56,7 @@ public final class MancalaSession implements BoardSession {
 		}
 		boolean near = game.isNearToMove();
 		game.play(pit);
-		host.sound(SoundEvents.WOOD_HIT, 0.5f, 1.8f);
+		host.sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.5f, 1.8f);
 		if (game.isOver()) {
 			host.sound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.0f);
 			host.broadcast(status());

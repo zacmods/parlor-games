@@ -53,7 +53,7 @@ public final class ConnectFourSession implements BoardSession {
 		}
 		boolean red = game.isRedToMove();
 		game.play(column);
-		host.sound(SoundEvents.WOOD_HIT, 0.6f, 1.4f);
+		host.sound(SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.6f, 1.4f);
 		if (game.isOver()) {
 			host.sound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.0f);
 			host.broadcast(status());
