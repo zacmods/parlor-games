@@ -1,7 +1,7 @@
 package com.zacmods.parlorgames.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -152,7 +152,7 @@ public class GameBoardBlockEntity extends BlockEntity implements SessionHost {
 	}
 
 	private void startedNewGame(String messageKey) {
-		sound(SoundEvents.WOOD_PLACE, 0.8f, 0.8f);
+		sound(SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.8f, 0.8f);
 		broadcast(Component.translatable(messageKey));
 		sync();
 	}
@@ -222,7 +222,7 @@ public class GameBoardBlockEntity extends BlockEntity implements SessionHost {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		return saveWithoutMetadata(registries);
 	}
 
