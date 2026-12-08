@@ -95,7 +95,7 @@ public final class CheckersSession implements BoardSession {
 		selected = game.jumpingPiece();
 		boolean crowned = before == CheckersGame.MAN && Math.abs(game.pieceAt(square)) == CheckersGame.KING;
 
-		host.sound(jump ? SoundEvents.WOOD_HIT : SoundEvents.WOOD_PLACE, 0.7f, jump ? 1.1f : 1.5f);
+		host.sound(jump ? SoundEvents.WOOD.hitSound().orElseThrow().value() : SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.7f, jump ? 1.1f : 1.5f);
 		if (game.status().isOver()) {
 			host.sound(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.0f);
 			host.broadcast(status());

@@ -7,7 +7,7 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -179,16 +179,16 @@ public class InstructionsScreen extends Screen {
 	// ================================================================ drawing
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractBackground(g, mouseX, mouseY, delta);
-		g.blit(RenderPipelines.GUI_TEXTURED, PAGE, left(), top(), 0, 0, PAGE_W, PAGE_H, 256, 256);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
+		g.blit(GuiPipeline.TEXTURED, PAGE, left(), top(), 0, 0, PAGE_W, PAGE_H, 256, 256);
 		Page p = pages.get(page);
 		if (p.recipe() != null) drawRecipeGrid(g, p.recipe());
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(g, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		Page p = pages.get(page);
 		if (page == 0 && p.recipe() == null) {
 			String title = this.title.getString();
@@ -254,12 +254,12 @@ public class InstructionsScreen extends Screen {
 	}
 
 	private void icon(GuiGraphicsExtractor g, Identifier texture, int x, int y) {
-		g.blit(RenderPipelines.GUI_TEXTURED, texture, x + 1, y + 1, 0, 0, 16, 16, 16, 16);
+		g.blit(GuiPipeline.TEXTURED, texture, x + 1, y + 1, 0, 0, 16, 16, 16, 16);
 	}
 
 	/** A slab: the bottom half of the planks texture. */
 	private void slabIcon(GuiGraphicsExtractor g, Identifier texture, int x, int y) {
-		g.blit(RenderPipelines.GUI_TEXTURED, texture, x + 1, y + 9, 0, 8, 16, 8, 16, 8, 16, 16);
+		g.blit(GuiPipeline.TEXTURED, texture, x + 1, y + 9, 0, 8, 16, 8, 16, 8, 16, 16);
 	}
 
 	private void drawRecipeGrid(GuiGraphicsExtractor g, WoodBoardRecipe.Layout layout) {
@@ -295,6 +295,6 @@ public class InstructionsScreen extends Screen {
 		int rx = gridX() + 3 * SLOT + 20, ry = gridY() + SLOT - 4;
 		g.fill(rx - 1, ry - 1, rx + 27, ry + 27, 0xFF373737);
 		g.fill(rx, ry, rx + 26, ry + 26, 0xFF8B8B8B);
-		g.blit(RenderPipelines.GUI_TEXTURED, ParlorGames.id("textures/gui/icons/" + key(layout) + ".png"), rx + 5, ry + 5, 0, 0, 16, 16, 16, 16);
+		g.blit(GuiPipeline.TEXTURED, ParlorGames.id("textures/gui/icons/" + key(layout) + ".png"), rx + 5, ry + 5, 0, 0, 16, 16, 16, 16);
 	}
 }
