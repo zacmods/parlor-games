@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.1.0+26.3
+## 1.1.0 (Minecraft 26.3 and 26.4)
+
+The first version for Minecraft 26.4, and an update for 26.3.
 
 ### New: piece materials
 - The light pieces can now be made from **Block of Quartz, Calcite, Bone Block, Polished Diorite or End Stone**, and the dark pieces from **Polished Deepslate, Blackstone, Polished Blackstone, Gilded Blackstone or Obsidian**. Use any light stone with any dark one.
@@ -13,5 +15,5 @@
 ### Notes
 - Sets made before this update keep their games and use Quartz and Polished Deepslate pieces, which now show those blocks' textures.
 
-## 1.0.0+26.3
+## 1.0.0 (Minecraft 26.3)
 - First release.
