@@ -31,6 +31,16 @@ Place a board like a bed. The person placing it sits on the near side: White in 
 ### Chess
 Right-click a piece, then a highlighted square. Green dots mark empty squares and red corners mark captures. When a pawn promotes, a picker appears on that file. All the rules are enforced, including castling, en passant, checkmate, stalemate, the 50-move rule, threefold repetition and insufficient material.
 
+**Piece style:** chess pieces come in three styles, set per player from the board's sneak + right-click menu (**Chess Pieces: …**):
+
+| Style | Looks | Drawing cost (full 32-piece set) |
+| --- | --- | --- |
+| Classic (default) | The original stacked-box pieces | about 1,000 quads |
+| Detailed | Staunton shapes built from boxes: beaded feet, collars, a carved horse head | about 5,500 quads |
+| Turned | Smooth, lathe-turned pieces with a sculpted knight | about 18,000 quads |
+
+The choice is saved in `config/parlorgames-client.properties` and only changes what you see, so players on the same server can each pick their own. Boards more than 8 blocks away show Turned pieces as Detailed, and boards more than 24 blocks away show Classic, since the shapes can't be told apart at that distance. Mini sets always use Classic.
+
 ### Checkers (American rules)
 Pick **New Checkers Game** from the menu on the Chess & Checkers Board. Black moves first. Men move diagonally forward and kings move one square in any diagonal direction. Jumping is required: if a jump is available, the pieces that must jump are marked with orange corners. During a multi-jump the piece stays selected; click each landing square in turn. A man that reaches the far row is crowned, which ends the turn. You win when your opponent has no pieces or no moves. The game is a draw after 40 moves each with no capture and no man moved.
 

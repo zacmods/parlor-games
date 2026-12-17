@@ -121,6 +121,10 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		s.pieceScale = 1f;
 		s.gridLines = 0;
 		if (square) for (int c = 0; c < geo.cols * geo.rows; c++) s.cellPart[c] = geo.partOfCell(c);
+		// The player's piece style, simplified on far-away boards. Measured to the board's centre so every
+		// part of one board picks the same style.
+		double dx = geo.centerX - cameraPos.x, dy = geo.origin.getY() + 0.5 - cameraPos.y, dz = geo.centerZ - cameraPos.z;
+		s.pieceStyle = PieceStyle.get().forDistance(Math.sqrt(dx * dx + dy * dy + dz * dz));
 
 		applyWoods(s, board.woods(), geo.cols, kind.isGo(), 0.3f);
 		if (!square) {
@@ -585,13 +589,24 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		return s.blocks / 2f - (cell / s.cells + 0.5f) * s.cellSize;
 	}
 
+	private static boolean isChessPiece(int model) {
+		return model >= ChessGame.PAWN && model <= ChessGame.KING;
+	}
+
 	private static void drawPiece(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
 			TextureAtlasSprite ledge, int ledgeTint, int light, int model, boolean isLight, int cell, float liftPx, int color) {
+		if (isChessPiece(model) && s.pieceStyle == PieceStyle.TURNED) {
+			drawTurnedPiece(s, pose, vc, sprite, ledge, ledgeTint, light, model, isLight, cell, liftPx, color);
+			return;
+		}
 		float lx = cellLocalX(s, cell);
 		float lz = cellLocalZ(s, cell);
 		float top = s.surfacePx * PX;
 		float k = s.pieceScale * PX;
-		List<float[]> boxes = PieceModels.boxes(model);
+		List<float[]> boxes = isChessPiece(model) && s.pieceStyle == PieceStyle.DETAILED ? DetailedPieces.boxes(model) : PieceModels.boxes(model);
+		// Detailed boxes list which of their faces can be seen, in the piece's own axes; find which world
+		// face each of those becomes on this board and side.
+		int[] faceBit = worldFaces(s, isLight);
 		int n = boxes.size();
 		float[] wb = new float[n * 6];
 		float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE, minZ = Float.MAX_VALUE;
@@ -634,8 +649,72 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float oz = minZ - offset(hash >>> 16, spareZ) / texels;
 		for (int i = 0; i < n; i++) {
 			int j = i * 6;
+			float[] b = boxes.get(i);
+			int faces = ALL_FACES;
+			if (b.length > 6) {
+				int local = (int) b[6];
+				faces = 0;
+				for (int f = 0; f < 6; f++) if ((local & (1 << f)) != 0) faces |= faceBit[f];
+			}
 			drawMaterialBox(pose, vc, sprite, ledge, ledgeTint, light, color, wb[j], wb[j + 1], wb[j + 2], wb[j + 3], wb[j + 4], wb[j + 5],
-					ox, oy, oz, texels);
+					ox, oy, oz, texels, faces);
+		}
+	}
+
+	/** Face bits for drawMaterialBox: up, down, north (-z), south (+z), west (-x), east (+x). */
+	private static final int F_UP = 1, F_DOWN = 2, F_NORTH = 4, F_SOUTH = 8, F_WEST = 16, F_EAST = 32, ALL_FACES = 63;
+
+	/**
+	 * For each face of a piece in its own axes (up, down, -z, +z, -x, +x, as in DetailedPieces), the world
+	 * face it becomes: the board may be turned, and dark pieces are mirrored in z.
+	 */
+	private static int[] worldFaces(BoardRenderState s, boolean isLight) {
+		int[] out = {F_UP, F_DOWN, 0, 0, 0, 0};
+		int[][] dirs = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+		for (int i = 0; i < 4; i++) {
+			int x = dirs[i][0], z = isLight ? dirs[i][1] : -dirs[i][1];
+			int wx = x * s.rightX - z * s.forwardX, wz = x * s.rightZ - z * s.forwardZ;
+			out[i + 2] = wx < 0 ? F_WEST : wx > 0 ? F_EAST : wz < 0 ? F_NORTH : F_SOUTH;
+		}
+		return out;
+	}
+
+	/**
+	 * A Turned piece: its mesh moved onto the square. Texture and ledges follow the box pieces' rules; the
+	 * shade comes from each vertex's normal, blending the same up/down/side factors the box faces use.
+	 */
+	private static void drawTurnedPiece(BoardRenderState s, PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite,
+			TextureAtlasSprite ledge, int ledgeTint, int light, int model, boolean isLight, int cell, float liftPx, int color) {
+		TurnedPieces.Mesh m = TurnedPieces.mesh(model, isLight);
+		float lx = cellLocalX(s, cell), lz = cellLocalZ(s, cell);
+		float top = s.surfacePx * PX, k = s.pieceScale * PX;
+		int rx = s.rightX, rz = s.rightZ, fx = s.forwardX, fz = s.forwardZ;
+		// If the board's axes are mirrored, reverse each quad so it still faces outward.
+		boolean flip = rx * -fz - (-fx) * rz < 0;
+		// Same density as the box pieces: the texture spread over the piece, at most 64 texels a block.
+		float span = isLight ? s.lightSpan : s.darkSpan;
+		float tpp = Math.min(64f * k, span / Math.max(m.extent, 1e-4f));
+		int hash = cell * 0x9E3779B1;
+		float spare = 16f - m.extent * tpp;
+		float ou = offset(hash, spare), ov = offset(hash >>> 8, spare);
+		int ledgeColor = multiply(color, ledgeTint);
+		final int S = TurnedPieces.Mesh.STRIDE;
+		float[] v = m.v;
+		for (int q = 0; q < m.quads; q++) {
+			boolean useLedge = ledge != null && m.up[q];
+			TextureAtlasSprite sp = useLedge ? ledge : sprite;
+			int base = useLedge ? ledgeColor : color;
+			float u0 = sp.getU0(), v0 = sp.getV0(), du = (sp.getU1() - u0) / 16f, dv = (sp.getV1() - v0) / 16f;
+			for (int n = 0; n < 4; n++) {
+				int i = q * TurnedPieces.Mesh.QUAD + (flip ? (4 - n) % 4 : n) * S;
+				float px = lx + v[i] * k, pz = lz + v[i + 2] * k;
+				float nx = v[i + 3], ny = v[i + 4], nz = v[i + 5];
+				float wnx = nx * rx - nz * fx, wnz = nx * rz - nz * fz;
+				float f = wnx * wnx * SHADE_EW + wnz * wnz * SHADE_NS + ny * ny * (ny > 0 ? SHADE_UP : SHADE_DOWN);
+				vertex(pose, vc, light, shade(base, f), wnx, ny, wnz,
+						worldX(s, px, pz), top + (v[i + 1] + liftPx) * k, worldZ(s, px, pz),
+						u0 + du * tex(v[i + 6] * tpp + ou), v0 + dv * tex(v[i + 7] * tpp + ov));
+			}
 		}
 	}
 
@@ -650,7 +729,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 	 */
 	private static void drawMaterialBox(PoseStack.Pose pose, VertexConsumer vc, TextureAtlasSprite sprite, TextureAtlasSprite ledge,
 			int ledgeTint, int light, int color, float x0, float y0, float z0, float x1, float y1, float z1, float ox, float oy, float oz,
-			float t) {
+			float t, int faces) {
 		float u0 = sprite.getU0(), v0 = sprite.getV0();
 		float du = (sprite.getU1() - u0) / 16f, dv = (sprite.getV1() - v0) / 16f;
 		float ux0 = u0 + du * tex((x0 - ox) * t), ux1 = u0 + du * tex((x1 - ox) * t);
@@ -658,7 +737,9 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		float vz0 = v0 + dv * tex((z0 - oz) * t), vz1 = v0 + dv * tex((z1 - oz) * t);
 		float vy1 = v0 + dv * tex((oy - y1) * t), vy0 = v0 + dv * tex((oy - y0) * t);
 		int up = shade(color, SHADE_UP), down = shade(color, SHADE_DOWN), ns = shade(color, SHADE_NS), ew = shade(color, SHADE_EW);
-		if (ledge != null) {
+		if ((faces & F_UP) == 0) {
+			// Hidden under another box.
+		} else if (ledge != null) {
 			// The upward-facing ledges (crown, collars, top of the base) in the ledge texture: gold or a purple sheen.
 			float lu0 = ledge.getU0(), lv0 = ledge.getV0();
 			float ldu = (ledge.getU1() - lu0) / 16f, ldv = (ledge.getV1() - lv0) / 16f;
@@ -677,27 +758,27 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 					x1, y1, z0, ux1, vz0,
 					x0, y1, z0, ux0, vz0);
 		}
-		quad(pose, vc, light, down, 0, -1, 0,
+		if ((faces & F_DOWN) != 0) quad(pose, vc, light, down, 0, -1, 0,
 				x0, y0, z0, ux0, vz0,
 				x1, y0, z0, ux1, vz0,
 				x1, y0, z1, ux1, vz1,
 				x0, y0, z1, ux0, vz1);
-		quad(pose, vc, light, ns, 0, 0, -1,
+		if ((faces & F_NORTH) != 0) quad(pose, vc, light, ns, 0, 0, -1,
 				x1, y0, z0, ux1, vy0,
 				x0, y0, z0, ux0, vy0,
 				x0, y1, z0, ux0, vy1,
 				x1, y1, z0, ux1, vy1);
-		quad(pose, vc, light, ns, 0, 0, 1,
+		if ((faces & F_SOUTH) != 0) quad(pose, vc, light, ns, 0, 0, 1,
 				x0, y0, z1, ux0, vy0,
 				x1, y0, z1, ux1, vy0,
 				x1, y1, z1, ux1, vy1,
 				x0, y1, z1, ux0, vy1);
-		quad(pose, vc, light, ew, -1, 0, 0,
+		if ((faces & F_WEST) != 0) quad(pose, vc, light, ew, -1, 0, 0,
 				x0, y0, z0, uz0, vy0,
 				x0, y0, z1, uz1, vy0,
 				x0, y1, z1, uz1, vy1,
 				x0, y1, z0, uz0, vy1);
-		quad(pose, vc, light, ew, 1, 0, 0,
+		if ((faces & F_EAST) != 0) quad(pose, vc, light, ew, 1, 0, 0,
 				x1, y0, z1, uz1, vy0,
 				x1, y0, z0, uz0, vy0,
 				x1, y1, z0, uz0, vy1,

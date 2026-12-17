@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### New: chess piece styles
+- Chess pieces on the full-size boards now come in three styles: **Classic** (the original pieces, still the default), **Detailed** (Staunton shapes built from boxes) and **Turned** (smooth, lathe-turned pieces).
+- Pick one with the new **Chess Pieces** button in the Chess & Checkers Board's menu (sneak + right-click). It's a setting for each player, saved in `config/parlorgames-client.properties`, so everyone on a server can choose their own.
+- To keep frame rates up, boards more than 8 blocks away show Turned pieces as Detailed, and boards more than 24 blocks away show Classic. Mini sets always use Classic.
+- Every style is the same height as before, so clicking pieces works the same way in all three.
+
 ## 1.1.0 (Minecraft 26.3 and 26.4)
 
 The first version for Minecraft 26.4, and an update for 26.3.

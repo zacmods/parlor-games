@@ -94,7 +94,9 @@ public class BoardMenuScreen extends Screen {
 		}
 		entries.add(new Entry(Component.translatable("parlorgames.menu.solo"), PLAY_VS_COMPUTER, false));
 
-		int total = entries.size() + 1;
+		// Chess boards also get the piece style: a setting for this player only, so it never closes the menu.
+		boolean styleButton = kind == BoardKind.CHECKERBOARD;
+		int total = entries.size() + 1 + (styleButton ? 1 : 0);
 		int x = (this.width - BUTTON_WIDTH) / 2;
 		int y = this.height / 2 - (total * SPACING) / 2 + 12;
 		for (Entry e : entries) {
@@ -113,8 +115,19 @@ public class BoardMenuScreen extends Screen {
 			}).bounds(x, y, BUTTON_WIDTH, BUTTON_HEIGHT).build());
 			y += SPACING;
 		}
+		if (styleButton) {
+			this.addRenderableWidget(Button.builder(styleLabel(), button -> {
+				PieceStyle.set(PieceStyle.get().next());
+				button.setMessage(styleLabel());
+			}).bounds(x, y, BUTTON_WIDTH, BUTTON_HEIGHT).build());
+			y += SPACING;
+		}
 		this.addRenderableWidget(Button.builder(Component.translatable("parlorgames.menu.close"), button -> this.onClose())
 				.bounds(x, y, BUTTON_WIDTH, BUTTON_HEIGHT).build());
+	}
+
+	private static Component styleLabel() {
+		return Component.translatable("parlorgames.menu.piece_style", PieceStyle.get().label());
 	}
 
 	@Override
