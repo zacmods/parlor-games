@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (Minecraft 26.3 and 26.4)
 
 ### New: chess piece styles
 - Chess pieces on the full-size boards now come in three styles: **Classic** (the original pieces, still the default), **Detailed** (Staunton shapes built from boxes) and **Turned** (smooth, lathe-turned pieces).
