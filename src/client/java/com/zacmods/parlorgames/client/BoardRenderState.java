@@ -35,6 +35,8 @@ public class BoardRenderState extends BlockEntityRenderState {
 	/** Height of the playing surface in pixels, and how much to shrink pieces (mini sets use smaller ones). */
 	public float surfacePx = 2f;
 	public float pieceScale = 1f;
+	/** How chess pieces are drawn here. Reset to Classic by {@link #clear}; full-size boards set the player's choice. */
+	public PieceStyle pieceStyle = PieceStyle.CLASSIC;
 	/** If above 0, draw a Go grid of this many lines over the wood surface. */
 	public int gridLines = 0;
 	public int gridColor = 0xFF2A1C10;
@@ -112,6 +114,7 @@ public class BoardRenderState extends BlockEntityRenderState {
 		highlightCount = 0;
 		ghostCell = -1;
 		boxCount = 0;
+		pieceStyle = PieceStyle.CLASSIC;
 	}
 
 	public void piece(int cell, int modelId, boolean isLight, float liftPx) {
