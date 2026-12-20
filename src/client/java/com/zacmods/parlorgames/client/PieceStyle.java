@@ -9,7 +9,7 @@ import java.util.Properties;
 
 import net.minecraft.network.chat.Component;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 
 import com.zacmods.parlorgames.ParlorGames;
 
@@ -67,7 +67,7 @@ public enum PieceStyle {
 	}
 
 	private static Path file() {
-		return FabricLoader.getInstance().getConfigDir().resolve("parlorgames-client.properties");
+		return FMLPaths.CONFIGDIR.get().resolve("parlorgames-client.properties");
 	}
 
 	private static PieceStyle load() {

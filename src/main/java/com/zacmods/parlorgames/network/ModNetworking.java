@@ -3,8 +3,8 @@ package com.zacmods.parlorgames.network;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import com.zacmods.parlorgames.block.GameBoardBlockEntity;
 import com.zacmods.parlorgames.block.MiniSetBlockEntity;
@@ -16,11 +16,12 @@ public final class ModNetworking {
 	private ModNetworking() {
 	}
 
-	public static void initialize() {
-		PayloadTypeRegistry.serverboundPlay().register(BoardActionPayload.TYPE, BoardActionPayload.CODEC);
+	public static void registerPayloads(RegisterPayloadHandlersEvent event) {
+		PayloadRegistrar registrar = event.registrar("1");
 
-		ServerPlayNetworking.registerGlobalReceiver(BoardActionPayload.TYPE, (payload, context) -> {
-			ServerPlayer player = context.player();
+		// NeoForge runs these handlers on the server thread.
+		registrar.playToServer(BoardActionPayload.TYPE, BoardActionPayload.CODEC, (payload, context) -> {
+			if (!(context.player() instanceof ServerPlayer player)) return;
 			if (player.isSpectator()) return;
 			if (player.distanceToSqr(Vec3.atCenterOf(payload.origin())) > MAX_DISTANCE * MAX_DISTANCE) return;
 			if (player.level().getBlockEntity(payload.origin()) instanceof GameBoardBlockEntity board && board.isOrigin()) {
@@ -28,9 +29,8 @@ public final class ModNetworking {
 			}
 		});
 
-		PayloadTypeRegistry.serverboundPlay().register(SoloStatePayload.TYPE, SoloStatePayload.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(SoloStatePayload.TYPE, (payload, context) -> {
-			ServerPlayer player = context.player();
+		registrar.playToServer(SoloStatePayload.TYPE, SoloStatePayload.CODEC, (payload, context) -> {
+			if (!(context.player() instanceof ServerPlayer player)) return;
 			// Spectators can't touch blocks, so they can't change a set's game either.
 			if (player.isSpectator()) return;
 			if (player.distanceToSqr(Vec3.atCenterOf(payload.pos())) > MAX_DISTANCE * MAX_DISTANCE) return;
