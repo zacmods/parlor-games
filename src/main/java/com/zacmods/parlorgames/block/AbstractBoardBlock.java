@@ -1,5 +1,7 @@
 package com.zacmods.parlorgames.block;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -27,6 +29,12 @@ import com.zacmods.parlorgames.ParlorGames;
 
 /** Shared behaviour of all the blocks that make up a game board. */
 public abstract class AbstractBoardBlock extends BaseEntityBlock {
+	/** Required before 26.3. The blocks have no data-driven variants, so the codec just returns this block. */
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		return MapCodec.unit(this);
+	}
+
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	private static final VoxelShape FLAT = Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
 	private static final VoxelShape MANCALA = Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0);

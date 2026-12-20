@@ -2,7 +2,6 @@ package com.zacmods.parlorgames.item;
 
 import java.util.function.Supplier;
 
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -23,6 +22,6 @@ public class GameBlockItem extends BlockItem {
 		super.onCraftedBy(stack, player);
 		if (player.level().isClientSide()) return;
 		// Goes into the inventory, or drops at the player's feet if it's full.
-		player.getInventory().placeItemBackInInventory(new ItemStack(instructions.get()), Prediction.SERVER_ONLY);
+		player.getInventory().placeItemBackInInventory(new ItemStack(instructions.get()));
 	}
 }

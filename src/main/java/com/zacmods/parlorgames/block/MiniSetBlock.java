@@ -1,5 +1,7 @@
 package com.zacmods.parlorgames.block;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -31,6 +33,12 @@ import com.zacmods.parlorgames.SoloGameType;
  * set shows that game's position. The near side faces whoever placed it.
  */
 public class MiniSetBlock extends BaseEntityBlock {
+	/** Required before 26.3. The blocks have no data-driven variants, so the codec just returns this block. */
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		return MapCodec.unit(this);
+	}
+
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0);
 	/** Mini Mancala: a narrow board running left to right. */
