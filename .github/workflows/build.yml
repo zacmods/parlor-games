@@ -23,6 +23,13 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: inspect NeoForge GL setup (temporary)
+        if: always()
+        run: |
+          SJ=$(find ~/.gradle -name 'neoforge-*-sources.jar' | head -1); echo "$SJ"
+          mkdir -p /tmp/nf && cd /tmp/nf && unzip -q -o "$SJ"
+          grep -rnE 'SDL_GL_|setAttribute|STENCIL|stencil|SRGB|srgb|MULTISAMPLE|GLX|OpenGlBackend|GlBackend|createWindow' /tmp/nf --include=*.java | head -60
+          find /tmp/nf -iname '*window*' -o -iname '*backend*' | head -20; true
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
