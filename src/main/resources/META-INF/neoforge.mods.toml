@@ -7,7 +7,7 @@ modId = "parlorgames"
 version = "${version}"
 displayName = "Parlor Games"
 authors = "ZacMods"
-logoFile = "assets/parlorgames/icon.png"
+iconFile = "assets/parlorgames/icon.png"
 description = '''
 Seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards for two players in the world, a computer opponent at five levels, and one-block sets that open a 2D board.
 '''

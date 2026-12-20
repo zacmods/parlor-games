@@ -19,22 +19,10 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - name: list NeoForge versions for this Minecraft version
-        run: |
-          MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
-          curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>${MC}\.[^<]*" | sed 's/<version>//' | tail -5 || true
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
-      - name: inspect NeoForge (temporary)
-        if: always()
-        run: |
-          SJ=$(find ~/.gradle -name 'neoforge-*-sources.jar' | head -1)
-          mkdir -p /tmp/nf && cd /tmp/nf && unzip -q -o "$SJ" 'net/neoforged/neoforge/client/registries/*' 'net/neoforged/neoforge/client/event/InitializeClientRegistriesEvent.java' || true
-          for f in net/neoforged/neoforge/client/registries/DependentDeferredRegister.java net/neoforged/neoforge/client/registries/NeoForgeClientRegistryCallbacks.java net/neoforged/neoforge/client/registries/ModifyClientRegistriesEvent.java; do echo "=== $f"; grep -vE '^\s*(\*|/\*\*|\*/|import )' $f | grep -v '^\s*$' | head -150; done
-          grep -rn 'BLOCK_ENTITY_RENDERER' /tmp/nf | head
-          cd -; CP=$(find build -name 'minecraft-patched*.jar'); javap -cp "$CP" -public net.minecraft.client.core.registries.ClientRegistries | head -30; true
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
