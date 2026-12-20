@@ -318,7 +318,7 @@ public class BoardRenderer implements BlockEntityRenderer<GameBoardBlockEntity, 
 		String previous = MANCALA_HOVER.get(geo.origin);
 		if (text.equals(previous == null ? "" : previous)) return;
 		MANCALA_HOVER.put(geo.origin, text);
-		if (message != null) Minecraft.getInstance().gui.hud.setOverlayMessage(message, false);
+		if (message != null) Minecraft.getInstance().gui.setOverlayMessage(message, false);
 	}
 
 	static final int C4_HOLE = 0xFF1A120A;

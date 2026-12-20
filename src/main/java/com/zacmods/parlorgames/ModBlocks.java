@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
@@ -104,11 +103,12 @@ public final class ModBlocks {
 	private static Block registerWithItem(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties,
 			Supplier<Item> instructions) {
 		Identifier id = ParlorGames.id(name);
-		BlockItemId ids = BlockItemId.create(id, id);
-		Block block = factory.apply(properties.setId(ids.block()));
-		Registry.register(BuiltInRegistries.BLOCK, ids.block(), block);
-		BlockItem item = new GameBlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(ids.item()), instructions);
-		Registry.register(BuiltInRegistries.ITEM, ids.item(), item);
+		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+		Block block = factory.apply(properties.setId(blockKey));
+		Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+		BlockItem item = new GameBlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey), instructions);
+		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 		return block;
 	}
 
