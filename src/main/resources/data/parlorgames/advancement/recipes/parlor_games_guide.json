@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "parlorgames:parlor_games_guide"
+        "recipe": "parlorgames:parlor_games_guide"
       }
     }
   },
