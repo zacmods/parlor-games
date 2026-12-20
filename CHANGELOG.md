@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 for NeoForge (Minecraft 26.4)
+
+- First NeoForge version, with the same games and features as Fabric 1.2.0. Built for NeoForge 26.4.0.34-beta.
+- Only the loader setup changed. Registration uses NeoForge's registry events, the board menu and mini sets use NeoForge networking, and the woods/pieces tooltip lines appear just under the item name.
+
 ## 1.2.0 (Minecraft 26.3 and 26.4)
 
 ### New: chess piece styles

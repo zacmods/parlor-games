@@ -1,6 +1,6 @@
 # Parlor Games
 
-A Fabric mod for Minecraft Java 26.4 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
+A NeoForge mod for Minecraft Java 26.4 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
 
 ## Boards
 
@@ -147,27 +147,28 @@ All games and booklets are also in the Functional Blocks creative tab. Booklets 
 ## Requirements
 
 - Minecraft Java 26.4
-- Fabric Loader 0.20.1 or newer
-- Fabric API
+- NeoForge 26.4.0.34-beta or newer for 26.4
 - Java 25 (included with the Minecraft launcher)
 
 Install the mod on both the client and the server.
 
 ## Building the .jar
 
-**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-1.2.0+26.4.jar`, not the `-sources` jar.
+**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-neoforge-1.2.0+26.4.jar`, not the `-sources` jar.
 
 **On your computer:** install a Java 25 JDK, then run `gradlew build` on Windows or `./gradlew build` on macOS and Linux. The jar is in `build/libs/`. `./gradlew runClient` starts a test copy of Minecraft with the mod.
 
 ## Download
 
-Parlor Games is published on CurseForge by **ZacMods**. It needs [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+Parlor Games is published on CurseForge by **ZacMods**.
 
 ## License
 
 MIT. See `LICENSE`.
 
 ## Code layout
+
+The code is the same as the Fabric version's, apart from the NeoForge setup in `ParlorGames`, `ParlorGamesClient`, `ModBlocks`, `ModItems`, `ModComponents`, `ModRecipes` and `ModNetworking`. Client-only code stays in `src/client` as on Fabric, but here it is compiled into the same jar and only loaded through the client `@Mod` class.
 
 - `chess/`, `checkers/`, `go/`, `reversi/`, `gomoku/`, `mancala/`, `connectfour/`: rules engines with no Minecraft code.
 - `ai/`: the computer opponents. Chess, checkers and Reversi move generation are checked against standard perft counts.
@@ -178,15 +179,15 @@ MIT. See `LICENSE`.
 - Client `BoardRenderer`: draws pieces, stones, discs, seeds and highlights.
 - Client `solo/SoloGameScreen`: the 2D game against the computer.
 
-## Minecraft versions
+## Minecraft versions and loaders
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+Each jar works with one loader and one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name says which.
 
-| Minecraft | Branch | Jar name ends in |
-|---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
+| Minecraft | Fabric branch | NeoForge branch | NeoForge jar name |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `parlorgames-neoforge-1.2.0+26.4.jar` |
+| 26.3 | `26.3` | `neoforge-26.3` | `parlorgames-neoforge-1.2.0+26.3.jar` |
+| 26.2 | | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` |
+| 26.1 | | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` |
 
-To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
-
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
+To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
