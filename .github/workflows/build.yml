@@ -27,6 +27,18 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: inspect NeoForge (temporary)
+        if: always()
+        run: |
+          J=$(find ~/.gradle build .gradle -name 'neoforge-*-merged.jar' -o -name 'neoforge-*-sources.jar' -o -name 'minecraft-patched*.jar' 2>/dev/null | head -5); echo "$J"
+          for j in $(find ~/.gradle build .gradle -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | grep -v sources | sort -u); do
+            unzip -l "$j" 2>/dev/null | grep -oE '[^ ]*(EntityRenderersEvent|BlockEntityRenderers|BuiltInClientRegistries|ClientRegistr)[^ ]*\.class' | sed "s|^|$(basename $j): |"
+          done | sort -u | head -60
+          CP=$(find ~/.gradle build .gradle -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | tr '\n' ':')
+          for c in net.neoforged.neoforge.client.event.EntityRenderersEvent net.minecraft.client.renderer.blockentity.BlockEntityRenderers net.minecraft.client.core.registries.BuiltInClientRegistries; do
+            javap -cp "$CP" -public "$c" 2>&1 | head -40
+          done
+          javap -cp "$CP" -public 'net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterEntityRenderers' 2>&1 | head; true
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
