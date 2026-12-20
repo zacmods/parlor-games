@@ -187,7 +187,7 @@ Each jar works with one loader and one Minecraft version (and that version's hot
 |---|---|---|---|
 | 26.4 | `main` | `neoforge-26.4` | `parlorgames-neoforge-1.2.0+26.4.jar` |
 | 26.3 | `26.3` | `neoforge-26.3` | `parlorgames-neoforge-1.2.0+26.3.jar` |
-| 26.2 | | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` |
-| 26.1 | | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` |
+| 26.2 | `26.2` | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` |
+| 26.1 | `26.1` | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` |
 
 To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
