@@ -58,18 +58,6 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
-      - name: Inspect GL setup (temporary)
-        env:
-          DISPLAY: ':98'
-        run: |
-          Xvfb :98 -screen 0 1280x720x24 > /dev/null 2>&1 &
-          sleep 2
-          glxinfo -B 2>&1 | head -20 || true
-          glxinfo 2>/dev/null | grep -A40 'GLX Visuals' | head -45 || true
-          ./gradlew dependencies -q > /dev/null 2>&1 || true
-          SJ=$(find ~/.gradle -name 'neoforge-*-sources.jar' | head -1); echo "$SJ"
-          mkdir -p /tmp/nf && cd /tmp/nf && unzip -q -o "$SJ" || true
-          grep -rnE 'SDL_GL_|GL_STENCIL|stencil|STENCIL_SIZE|DEPTH_SIZE|SRGB|GLX' /tmp/nf --include=*.java | head -40
       - name: Boot a client to the title screen
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
