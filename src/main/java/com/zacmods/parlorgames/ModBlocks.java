@@ -7,7 +7,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
@@ -52,7 +51,7 @@ public final class ModBlocks {
 	/** Block items waiting for the item RegisterEvent, which NeoForge fires after the block one. */
 	private static final List<PendingItem> PENDING_ITEMS = new ArrayList<>();
 
-	private record PendingItem(Block block, BlockItemId ids, Supplier<Item> instructions) {
+	private record PendingItem(Block block, ResourceKey<Item> itemKey, Supplier<Item> instructions) {
 	}
 
 	private ModBlocks() {
@@ -90,10 +89,10 @@ public final class ModBlocks {
 	private static Block registerWithItem(RegisterEvent.RegisterHelper<Block> helper, String name,
 			Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, Supplier<Item> instructions) {
 		Identifier id = ParlorGames.id(name);
-		BlockItemId ids = BlockItemId.create(id, id);
-		Block block = factory.apply(properties.setId(ids.block()));
-		helper.register(ids.block(), block);
-		PENDING_ITEMS.add(new PendingItem(block, ids, instructions));
+		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+		Block block = factory.apply(properties.setId(blockKey));
+		helper.register(blockKey, block);
+		PENDING_ITEMS.add(new PendingItem(block, ResourceKey.create(Registries.ITEM, id), instructions));
 		return block;
 	}
 
@@ -118,9 +117,9 @@ public final class ModBlocks {
 	/** Called from the item RegisterEvent: the item for each game block. */
 	static void registerItems(RegisterEvent.RegisterHelper<Item> helper) {
 		for (PendingItem pending : PENDING_ITEMS) {
-			BlockItem item = new GameBlockItem(pending.block(), new Item.Properties().useBlockDescriptionPrefix().setId(pending.ids().item()),
+			BlockItem item = new GameBlockItem(pending.block(), new Item.Properties().useBlockDescriptionPrefix().setId(pending.itemKey()),
 					pending.instructions());
-			helper.register(pending.ids().item(), item);
+			helper.register(pending.itemKey(), item);
 		}
 		PENDING_ITEMS.clear();
 	}

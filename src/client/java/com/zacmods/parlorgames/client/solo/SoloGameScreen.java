@@ -170,7 +170,7 @@ public class SoloGameScreen extends Screen {
 	/** Opens the game. {@code setPos} is the mini set that stores it, or null to use the config file. */
 	public static void open(int gameType, net.minecraft.core.BlockPos setPos) {
 		SoloStorage storage = setPos != null ? new SoloStorage.Block(setPos) : new SoloStorage.Config();
-		net.minecraft.client.Minecraft.getInstance().gui.setScreen(new SoloGameScreen(SoloGameType.byIndex(gameType), storage));
+		net.minecraft.client.Minecraft.getInstance().setScreen(new SoloGameScreen(SoloGameType.byIndex(gameType), storage));
 	}
 
 	// ================================================================ state helpers
@@ -878,7 +878,7 @@ public class SoloGameScreen extends Screen {
 	@Override
 	public void onClose() {
 		persist();
-		this.minecraft.gui.setScreen(null);
+		this.minecraft.setScreen(null);
 	}
 
 	// ================================================================ board coordinates

@@ -74,7 +74,7 @@ public class InstructionsScreen extends Screen {
 	}
 
 	public static void open(String bookId) {
-		net.minecraft.client.Minecraft.getInstance().gui.setScreen(new InstructionsScreen(bookId));
+		net.minecraft.client.Minecraft.getInstance().setScreen(new InstructionsScreen(bookId));
 	}
 
 	private int left() {

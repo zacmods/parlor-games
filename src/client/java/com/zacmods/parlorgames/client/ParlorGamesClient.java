@@ -25,7 +25,7 @@ public class ParlorGamesClient {
 	public ParlorGamesClient(IEventBus modBus) {
 		modBus.addListener(ParlorGamesClient::registerRenderers);
 		NeoForge.EVENT_BUS.addListener(ParlorGamesClient::addWoodsTooltip);
-		ParlorGames.menuOpener = origin -> Minecraft.getInstance().gui.setScreen(new BoardMenuScreen(origin));
+		ParlorGames.menuOpener = origin -> Minecraft.getInstance().setScreen(new BoardMenuScreen(origin));
 		ParlorGames.soloOpener = SoloGameScreen::open;
 		ParlorGames.bookOpener = InstructionsScreen::open;
 	}

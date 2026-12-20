@@ -132,7 +132,7 @@ public class BoardMenuScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		this.minecraft.gui.setScreen(null);
+		this.minecraft.setScreen(null);
 	}
 
 	@Override
