@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (Minecraft 26.2)
+
+- First version for Minecraft 26.2, with the same games and features as 1.2.0 for 26.3.
+- Small changes for older Minecraft code: the GUI and block APIs, and the guide's recipe-unlock advancement.
+
 ## 1.2.0 (Minecraft 26.3 and 26.4)
 
 ### New: chess piece styles
