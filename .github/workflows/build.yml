@@ -30,15 +30,11 @@ jobs:
       - name: inspect NeoForge (temporary)
         if: always()
         run: |
-          J=$(find ~/.gradle build .gradle -name 'neoforge-*-merged.jar' -o -name 'neoforge-*-sources.jar' -o -name 'minecraft-patched*.jar' 2>/dev/null | head -5); echo "$J"
-          for j in $(find ~/.gradle build .gradle -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | grep -v sources | sort -u); do
-            unzip -l "$j" 2>/dev/null | grep -oE '[^ ]*(EntityRenderersEvent|BlockEntityRenderers|BuiltInClientRegistries|ClientRegistr)[^ ]*\.class' | sed "s|^|$(basename $j): |"
-          done | sort -u | head -60
-          CP=$(find ~/.gradle build .gradle -name '*.jar' 2>/dev/null | grep -iE 'neoforge|minecraft' | tr '\n' ':')
-          for c in net.neoforged.neoforge.client.event.EntityRenderersEvent net.minecraft.client.renderer.blockentity.BlockEntityRenderers net.minecraft.client.core.registries.BuiltInClientRegistries; do
-            javap -cp "$CP" -public "$c" 2>&1 | head -40
-          done
-          javap -cp "$CP" -public 'net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterEntityRenderers' 2>&1 | head; true
+          SJ=$(find ~/.gradle -name 'neoforge-*-sources.jar' | head -1)
+          mkdir -p /tmp/nf && cd /tmp/nf && unzip -q -o "$SJ" 'net/neoforged/neoforge/client/registries/*' 'net/neoforged/neoforge/client/event/InitializeClientRegistriesEvent.java' || true
+          for f in net/neoforged/neoforge/client/registries/DependentDeferredRegister.java net/neoforged/neoforge/client/registries/NeoForgeClientRegistryCallbacks.java net/neoforged/neoforge/client/registries/ModifyClientRegistriesEvent.java; do echo "=== $f"; grep -vE '^\s*(\*|/\*\*|\*/|import )' $f | grep -v '^\s*$' | head -150; done
+          grep -rn 'BLOCK_ENTITY_RENDERER' /tmp/nf | head
+          cd -; CP=$(find build -name 'minecraft-patched*.jar'); javap -cp "$CP" -public net.minecraft.client.core.registries.ClientRegistries | head -30; true
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
