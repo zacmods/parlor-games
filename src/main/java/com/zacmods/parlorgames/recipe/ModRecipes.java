@@ -4,9 +4,9 @@ import java.util.EnumMap;
 import java.util.Locale;
 import java.util.Map;
 
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.ParlorGames;
 
@@ -20,11 +20,11 @@ public final class ModRecipes {
 		return SERIALIZERS.get(layout);
 	}
 
-	public static void initialize() {
+	public static void register(RegisterEvent.RegisterHelper<RecipeSerializer<?>> helper) {
 		for (WoodBoardRecipe.Layout layout : WoodBoardRecipe.Layout.values()) {
 			RecipeSerializer<WoodBoardRecipe> serializer = WoodBoardRecipe.createSerializer(layout);
 			SERIALIZERS.put(layout, serializer);
-			Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ParlorGames.id("craft_" + layout.name().toLowerCase(Locale.ROOT)), serializer);
+			helper.register(ParlorGames.id("craft_" + layout.name().toLowerCase(Locale.ROOT)), serializer);
 		}
 	}
 }

@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import com.zacmods.parlorgames.BoardAction;
 import com.zacmods.parlorgames.BoardKind;
@@ -110,7 +110,7 @@ public class BoardMenuScreen extends Screen {
 					SoloGameScreen.open(soloType.ordinal(), null);
 					return;
 				}
-				ClientPlayNetworking.send(new BoardActionPayload(origin, e.action()));
+				ClientPacketDistributor.sendToServer(new BoardActionPayload(origin, e.action()));
 				this.onClose();
 			}).bounds(x, y, BUTTON_WIDTH, BUTTON_HEIGHT).build());
 			y += SPACING;

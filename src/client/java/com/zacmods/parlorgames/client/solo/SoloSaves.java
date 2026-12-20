@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 
 import com.zacmods.parlorgames.ParlorGames;
 
@@ -19,7 +19,7 @@ final class SoloSaves {
 	}
 
 	private static Path file() {
-		return FabricLoader.getInstance().getConfigDir().resolve("parlorgames-solo.properties");
+		return FMLPaths.CONFIGDIR.get().resolve("parlorgames-solo.properties");
 	}
 
 	private static Properties props() {

@@ -6,11 +6,17 @@ import org.slf4j.LoggerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 
-import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.registries.Registries;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.network.ModNetworking;
+import com.zacmods.parlorgames.recipe.ModRecipes;
 
-public class ParlorGames implements ModInitializer {
+@Mod(ParlorGames.MOD_ID)
+public class ParlorGames {
 	public static final String MOD_ID = "parlorgames";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -45,13 +51,26 @@ public class ParlorGames implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	@Override
-	public void onInitialize() {
-		ModComponents.initialize();
-		ModItems.initialize();
-		ModBlocks.initialize();
-		com.zacmods.parlorgames.recipe.ModRecipes.initialize();
-		ModNetworking.initialize();
+	public ParlorGames(IEventBus modBus) {
+		modBus.addListener(ParlorGames::register);
+		modBus.addListener(ModNetworking::registerPayloads);
+		modBus.addListener(ModBlocks::addToCreativeTab);
 		LOGGER.info("Parlor Games loaded");
+	}
+
+	/**
+	 * NeoForge only accepts registrations while it fires a RegisterEvent for each registry, so each
+	 * kind of object is created and registered in its own registry's event. Blocks come before items
+	 * and block entity types.
+	 */
+	private static void register(RegisterEvent event) {
+		event.register(Registries.DATA_COMPONENT_TYPE, ModComponents::register);
+		event.register(Registries.BLOCK, ModBlocks::registerBlocks);
+		event.register(Registries.ITEM, helper -> {
+			ModItems.register(helper);
+			ModBlocks.registerItems(helper);
+		});
+		event.register(Registries.BLOCK_ENTITY_TYPE, ModBlocks::registerBlockEntities);
+		event.register(Registries.RECIPE_SERIALIZER, ModRecipes::register);
 	}
 }

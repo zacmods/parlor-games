@@ -20,8 +20,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-
 import com.zacmods.parlorgames.BoardAction;
 import com.zacmods.parlorgames.BoardGeometry;
 import com.zacmods.parlorgames.BoardKind;
@@ -167,8 +165,9 @@ public class GameBoardBlockEntity extends BlockEntity implements SessionHost {
 	@Override
 	public void broadcast(Component message) {
 		if (level instanceof ServerLevel serverLevel) {
-			for (Player p : PlayerLookup.around(serverLevel, Vec3.atCenterOf(worldPosition), 12.0)) {
-				p.sendOverlayMessage(message);
+			Vec3 center = Vec3.atCenterOf(worldPosition);
+			for (Player p : serverLevel.players()) {
+				if (p.distanceToSqr(center) <= 12.0 * 12.0) p.sendOverlayMessage(message);
 			}
 		}
 	}
