@@ -178,15 +178,19 @@ MIT. See `LICENSE`.
 - Client `BoardRenderer`: draws pieces, stones, discs, seeds and highlights.
 - Client `solo/SoloGameScreen`: the 2D game against the computer.
 
-## Minecraft versions
+## Minecraft versions and loaders
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+Each jar works with one loader and one Minecraft version. Fabric and NeoForge jars also cover that version's hotfixes (like 26.4.1); each Forge jar is built for one exact Minecraft version (the 26.1 Forge jar needs 26.1.2). The jar name says which.
 
-| Minecraft | Branch | Jar name ends in |
-|---|---|---|
-| 26.4 | `main` | `+26.4.jar` |
-| 26.3 | `26.3` | `+26.3.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `forge-26.4` |
+| 26.3 | `26.3` | `neoforge-26.3` | `forge-26.3` |
+| 26.2 | `26.2` | `neoforge-26.2` | `forge-26.2` |
+| 26.1 | `26.1` | `neoforge-26.1` | `forge-26.1` |
 
-To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+Jar names: `parlorgames-1.2.0+26.4.jar` (Fabric), `parlorgames-neoforge-1.2.0+26.4.jar` (NeoForge) and `parlorgames-forge-1.2.0+26.4.jar` (Forge), with the Minecraft version at the end.
+
+To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
 When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
