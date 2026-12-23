@@ -181,13 +181,13 @@ The code is the same as the Fabric version's, apart from the NeoForge setup in `
 
 ## Minecraft versions and loaders
 
-Each jar works with one loader and one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name says which.
+Each jar works with one loader and one Minecraft version. Fabric and NeoForge jars also cover that version's hotfixes (like 26.4.1); each Forge jar is built for one exact Minecraft version (the 26.1 Forge jar needs 26.1.2). The jar name says which.
 
-| Minecraft | Fabric branch | NeoForge branch | NeoForge jar name |
-|---|---|---|---|
-| 26.4 | `main` | `neoforge-26.4` | `parlorgames-neoforge-1.2.0+26.4.jar` |
-| 26.3 | `26.3` | `neoforge-26.3` | `parlorgames-neoforge-1.2.0+26.3.jar` |
-| 26.2 | `26.2` | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` |
-| 26.1 | `26.1` | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` |
+| Minecraft | Fabric branch | NeoForge branch | NeoForge jar name | Forge branch |
+|---|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `parlorgames-neoforge-1.2.0+26.4.jar` | `forge-26.4` |
+| 26.3 | `26.3` | `neoforge-26.3` | `parlorgames-neoforge-1.2.0+26.3.jar` | `forge-26.3` |
+| 26.2 | `26.2` | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` | `forge-26.2` |
+| 26.1 | `26.1` | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` | `forge-26.1` |
 
 To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
