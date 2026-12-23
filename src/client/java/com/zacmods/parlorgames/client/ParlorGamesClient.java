@@ -9,12 +9,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.ModComponents;
 import com.zacmods.parlorgames.ParlorGames;
@@ -23,11 +20,14 @@ import com.zacmods.parlorgames.block.MiniSetBlockEntity;
 import com.zacmods.parlorgames.client.solo.SoloGameScreen;
 import com.zacmods.parlorgames.wood.BoardWoods;
 
-@Mod(value = ParlorGames.MOD_ID, dist = Dist.CLIENT)
-public class ParlorGamesClient {
-	public ParlorGamesClient(IEventBus modBus) {
-		modBus.addListener(ParlorGamesClient::registerRenderers);
-		NeoForge.EVENT_BUS.addListener(ParlorGamesClient::addWoodsTooltip);
+/** Client setup, started from the ParlorGames constructor on a client only. */
+public final class ParlorGamesClient {
+	private ParlorGamesClient() {
+	}
+
+	public static void initialize(BusGroup modBus) {
+		RegisterEvent.getBus(modBus).addListener(ParlorGamesClient::registerRenderers);
+		ItemTooltipEvent.BUS.addListener(ParlorGamesClient::addWoodsTooltip);
 		ParlorGames.menuOpener = origin -> Minecraft.getInstance().gui.setScreen(new BoardMenuScreen(origin));
 		ParlorGames.soloOpener = SoloGameScreen::open;
 		ParlorGames.bookOpener = InstructionsScreen::open;

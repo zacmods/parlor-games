@@ -4,13 +4,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 
-import net.minecraft.core.registries.Registries;
-
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.network.ModNetworking;
 import com.zacmods.parlorgames.recipe.ModRecipes;
@@ -51,15 +54,21 @@ public class ParlorGames {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public ParlorGames(IEventBus modBus) {
-		modBus.addListener(ParlorGames::register);
-		modBus.addListener(ModNetworking::registerPayloads);
-		modBus.addListener(ModBlocks::addToCreativeTab);
+	public ParlorGames(FMLJavaModLoadingContext context) {
+		BusGroup modBus = context.getModBusGroup();
+		RegisterEvent.getBus(modBus).addListener(ParlorGames::register);
+		BuildCreativeModeTabContentsEvent.BUS.addListener(ModBlocks::addToCreativeTab);
+		ModNetworking.initialize();
+		// Forge has no client-only @Mod class, so the client setup is started from here. The client
+		// classes are only loaded inside this branch, so a dedicated server never touches them.
+		if (FMLEnvironment.dist == Dist.CLIENT) {
+			com.zacmods.parlorgames.client.ParlorGamesClient.initialize(modBus);
+		}
 		LOGGER.info("Parlor Games loaded");
 	}
 
 	/**
-	 * NeoForge only accepts registrations while it fires a RegisterEvent for each registry, so each
+	 * Forge only accepts registrations while it fires a RegisterEvent for each registry, so each
 	 * kind of object is created and registered in its own registry's event. Blocks come before items
 	 * and block entity types.
 	 */
