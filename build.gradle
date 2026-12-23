@@ -1,17 +1,17 @@
 plugins {
-	id 'java-library'
+	id 'java'
 	id 'maven-publish'
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'net.minecraftforge.gradle' version "${forgegradle_version}"
 }
 
 base {
-	// parlorgames-neoforge-<version>.jar, so it can't be mixed up with the Fabric jar.
-	archivesName = "${mod_id}-neoforge"
+	// parlorgames-forge-<version>.jar, so it can't be mixed up with the Fabric or NeoForge jar.
+	archivesName = "${mod_id}-forge"
 }
 
-// The Fabric branches keep client-only code in src/client. NeoForge has no split source sets, so the
-// same folders are compiled together here; the client classes only load through the client @Mod class.
-// Keeping the layout identical makes it easy to carry changes between the Fabric and NeoForge branches.
+// The Fabric branches keep client-only code in src/client. Forge has no split source sets, so the
+// same folders are compiled together here; the client classes only load on a client (see ParlorGames).
+// Keeping the layout identical makes it easy to carry changes between the Fabric, NeoForge and Forge branches.
 sourceSets {
 	main {
 		java {
@@ -33,31 +33,38 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
 }
 
-neoForge {
-	version = project.neo_version
-
+minecraft {
 	runs {
-		client {
-			client()
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
 		}
-		server {
-			server()
-			programArgument '--nogui'
-		}
-	}
 
-	mods {
-		"${mod_id}" {
-			sourceSet(sourceSets.main)
+		register('client')
+
+		register('server') {
+			args '--nogui'
 		}
 	}
 }
 
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+	annotationProcessor "net.minecraftforge:eventbus-validator:${project.eventbus_version}"
+}
+
 processResources {
-	def props = [version: project.version, neo_version_range: project.neo_version_range, minecraft_version_range: project.minecraft_version_range]
+	def props = [version: project.version, forge_version_range: project.forge_version_range, minecraft_version_range: project.minecraft_version_range]
 	inputs.properties props
 
-	filesMatching("META-INF/neoforge.mods.toml") {
+	filesMatching("META-INF/mods.toml") {
 		expand props
 	}
 }
@@ -68,6 +75,17 @@ jar {
 
 	from("LICENSE") {
 		rename { "${it}_$projectName" }
+	}
+
+	manifest {
+		attributes([
+			'Specification-Title'   : project.mod_id,
+			'Specification-Vendor'  : 'ZacMods',
+			'Specification-Version' : '1',
+			'Implementation-Title'  : project.name,
+			'Implementation-Version': project.version,
+			'Implementation-Vendor' : 'ZacMods'
+		])
 	}
 }
 
