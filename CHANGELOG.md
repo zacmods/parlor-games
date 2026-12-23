@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 for Forge (Minecraft 26.1.2)
+
+- First Forge version, with the same games and features as the Fabric and NeoForge 1.2.0 versions. Built for Forge 64.1.8 (Minecraft 26.1.2).
+- Only the loader setup changed. Registration uses Forge's registry events, the board menu and mini sets use a Forge network channel, and the woods/pieces tooltip lines appear just under the item name.
+- Small changes for older Minecraft code (the GUI and block APIs, and the guide's recipe-unlock advancement), the same as in the NeoForge version for this Minecraft version.
+
 ## 1.2.0 for NeoForge (Minecraft 26.1)
 
 - First NeoForge version, with the same games and features as Fabric 1.2.0. Built for NeoForge 26.1.2.124.

@@ -1,6 +1,6 @@
 # Parlor Games
 
-A NeoForge mod for Minecraft Java 26.1 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
+A Forge mod for Minecraft Java 26.1 that adds seven playable parlor games: chess, checkers, Reversi, Go, Five in a Row, Mancala and Four in a Row. Full-size boards sit in the world for two players, every game can be played against the computer, and every game also comes as a one-block mini set that opens a 2D board for a quick game.
 
 ## Boards
 
@@ -146,15 +146,15 @@ All games and booklets are also in the Functional Blocks creative tab. Booklets 
 
 ## Requirements
 
-- Minecraft Java 26.1
-- NeoForge 26.1.2.124 or newer for 26.1
+- Minecraft Java 26.1.2
+- Forge 64.1.8 or newer, for Minecraft 26.1.2
 - Java 25 (included with the Minecraft launcher)
 
 Install the mod on both the client and the server.
 
 ## Building the .jar
 
-**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-neoforge-1.2.0+26.1.jar`, not the `-sources` jar.
+**GitHub (no setup):** upload this folder, including the hidden `.github` folder, to a GitHub repository. The **build** workflow under **Actions** runs on every push. Download **Artifacts** from the finished run and use `parlorgames-forge-1.2.0+26.1.jar`, not the `-sources` jar.
 
 **On your computer:** install a Java 25 JDK, then run `gradlew build` on Windows or `./gradlew build` on macOS and Linux. The jar is in `build/libs/`. `./gradlew runClient` starts a test copy of Minecraft with the mod.
 
@@ -168,7 +168,7 @@ MIT. See `LICENSE`.
 
 ## Code layout
 
-The code is the same as the Fabric version's, apart from the NeoForge setup in `ParlorGames`, `ParlorGamesClient`, `ModBlocks`, `ModItems`, `ModComponents`, `ModRecipes` and `ModNetworking`. Client-only code stays in `src/client` as on Fabric, but here it is compiled into the same jar and only loaded through the client `@Mod` class.
+The code is the same as the Fabric version's, apart from the Forge setup in `ParlorGames`, `ParlorGamesClient`, `ModBlocks`, `ModItems`, `ModComponents`, `ModRecipes` and `ModNetworking`. Client-only code stays in `src/client` as on Fabric, but here it is compiled into the same jar and only loaded on a client, from the `ParlorGames` constructor. Mod pieces that only exist on the client (renderers, the tooltip lines) are set up in `ParlorGamesClient`.
 
 - `chess/`, `checkers/`, `go/`, `reversi/`, `gomoku/`, `mancala/`, `connectfour/`: rules engines with no Minecraft code.
 - `ai/`: the computer opponents. Chess, checkers and Reversi move generation are checked against standard perft counts.
@@ -181,13 +181,13 @@ The code is the same as the Fabric version's, apart from the NeoForge setup in `
 
 ## Minecraft versions and loaders
 
-Each jar works with one loader and one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name says which.
+Each jar works with one loader and one Minecraft version. Fabric and NeoForge jars also cover that version's hotfixes (like 26.4.1); each Forge jar is built for one exact Minecraft version, listed under Requirements. The jar name says which.
 
-| Minecraft | Fabric branch | NeoForge branch | NeoForge jar name |
-|---|---|---|---|
-| 26.4 | `main` | `neoforge-26.4` | `parlorgames-neoforge-1.2.0+26.4.jar` |
-| 26.3 | `26.3` | `neoforge-26.3` | `parlorgames-neoforge-1.2.0+26.3.jar` |
-| 26.2 | `26.2` | `neoforge-26.2` | `parlorgames-neoforge-1.2.0+26.2.jar` |
-| 26.1 | `26.1` | `neoforge-26.1` | `parlorgames-neoforge-1.2.0+26.1.jar` |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch | Forge jar name |
+|---|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `forge-26.4` | `parlorgames-forge-1.2.0+26.4.jar` |
+| 26.3 | `26.3` | `neoforge-26.3` | `forge-26.3` | `parlorgames-forge-1.2.0+26.3.jar` |
+| 26.2 | `26.2` | `neoforge-26.2` | `forge-26.2` | `parlorgames-forge-1.2.0+26.2.jar` |
+| 26.1 | `26.1` | `neoforge-26.1` | `forge-26.1` | `parlorgames-forge-1.2.0+26.1.jar` |
 
 To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
