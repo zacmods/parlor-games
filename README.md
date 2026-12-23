@@ -180,13 +180,13 @@ MIT. See `LICENSE`.
 
 ## Minecraft versions and loaders
 
-Each jar works with one loader and one Minecraft version (and that version's hotfixes). The jar name says which.
+Each jar works with one loader and one Minecraft version. Fabric and NeoForge jars also cover that version's hotfixes (like 26.4.1); each Forge jar is built for one exact Minecraft version (the 26.1 Forge jar needs 26.1.2). The jar name says which.
 
-| Minecraft | Fabric branch | NeoForge branch |
-|---|---|---|
-| 26.4 | `main` | `neoforge-26.4` |
-| 26.3 | `26.3` | `neoforge-26.3` |
-| 26.2 | `26.2` | `neoforge-26.2` |
-| 26.1 | `26.1` | `neoforge-26.1` |
+| Minecraft | Fabric branch | NeoForge branch | Forge branch |
+|---|---|---|---|
+| 26.4 | `main` | `neoforge-26.4` | `forge-26.4` |
+| 26.3 | `26.3` | `neoforge-26.3` | `forge-26.3` |
+| 26.2 | `26.2` | `neoforge-26.2` | `forge-26.2` |
+| 26.1 | `26.1` | `neoforge-26.1` | `forge-26.1` |
 
 To build another version, run the build on that branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
