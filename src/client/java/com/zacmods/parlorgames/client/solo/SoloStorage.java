@@ -5,7 +5,7 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.zacmods.parlorgames.network.ModNetworking;
 
 import com.zacmods.parlorgames.SoloData;
 import com.zacmods.parlorgames.block.MiniSetBlockEntity;
@@ -86,7 +86,7 @@ interface SoloStorage {
 			if (mc.level != null && mc.level.getBlockEntity(pos) instanceof MiniSetBlockEntity be) {
 				be.setDataLocally(text);
 			}
-			ClientPacketDistributor.sendToServer(new SoloStatePayload(pos, text));
+			ModNetworking.sendToServer(new SoloStatePayload(pos, text));
 		}
 	}
 }

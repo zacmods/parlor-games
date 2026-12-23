@@ -2,7 +2,7 @@ package com.zacmods.parlorgames;
 
 import net.minecraft.core.component.DataComponentType;
 
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.wood.BoardWoods;
 

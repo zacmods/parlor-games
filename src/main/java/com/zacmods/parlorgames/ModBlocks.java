@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.block.BoardPartBlock;
 import com.zacmods.parlorgames.block.GameBoardBlock;
@@ -49,7 +49,7 @@ public final class ModBlocks {
 	public static BlockEntityType<GameBoardBlockEntity> GAME_BOARD_ENTITY;
 	public static BlockEntityType<MiniSetBlockEntity> MINI_SET_ENTITY;
 
-	/** Block items waiting for the item RegisterEvent, which NeoForge fires after the block one. */
+	/** Block items waiting for the item RegisterEvent, which Forge fires after the block one. */
 	private static final List<PendingItem> PENDING_ITEMS = new ArrayList<>();
 
 	private record PendingItem(Block block, BlockItemId ids, Supplier<Item> instructions) {

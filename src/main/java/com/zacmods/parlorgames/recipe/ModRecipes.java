@@ -6,7 +6,7 @@ import java.util.Map;
 
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 import com.zacmods.parlorgames.ParlorGames;
 

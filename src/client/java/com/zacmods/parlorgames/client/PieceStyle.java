@@ -9,7 +9,7 @@ import java.util.Properties;
 
 import net.minecraft.network.chat.Component;
 
-import net.neoforged.fml.loading.FMLPaths;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 import com.zacmods.parlorgames.ParlorGames;
 
